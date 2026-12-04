@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/components/AuthProvider";
 
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
@@ -30,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="vi" className={inter.variable}>
       <body className="antialiased bg-white text-[#0B0F19] selection:bg-[#D4F638] selection:text-[#0B0F19]">
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

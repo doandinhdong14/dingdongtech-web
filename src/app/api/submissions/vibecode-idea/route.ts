@@ -1,18 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { saveVibecodeIdea } from "@/lib/db";
+import { getClientIp, getCurrentUserFromRequest } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "";
-}
-
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const [body, currentUser] = await Promise.all([
+      req.json(),
+      getCurrentUserFromRequest(req),
+    ]);
     const idea = String(body.idea || "").trim();
     const lang = String(body.lang || "VIE").trim();
     const pagePath = String(body.pagePath || "").trim();
@@ -30,6 +28,7 @@ export async function POST(req: NextRequest) {
       pagePath,
       userAgent: req.headers.get("user-agent") || "",
       ipAddress: getClientIp(req),
+      userId: currentUser?.id ?? null,
     });
 
     return NextResponse.json({ ok: true, id: record.id }, { status: 201 });

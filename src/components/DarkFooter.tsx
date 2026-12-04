@@ -103,6 +103,11 @@ export function DarkFooter({
                   Vibecode Lab
                 </Link>
               </li>
+              <li>
+                <Link href="/portal" className="hover:text-[#D4F638] transition-colors">
+                  Cổng tài khoản
+                </Link>
+              </li>
             </ul>
           </div>
 

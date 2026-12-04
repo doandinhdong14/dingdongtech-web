@@ -95,6 +95,7 @@ export function SiteShell({ children }: SiteShellProps) {
         lang={lang}
         onToggleLang={handleToggleLang}
         onOpenRegister={openRegister}
+        onShowToast={showToast}
       />
 
       <main>
