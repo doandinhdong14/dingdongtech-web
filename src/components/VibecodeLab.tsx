@@ -153,8 +153,8 @@ ${activePreset.roadmap.map((r) => `- ${r.step}: ${r.detail}`).join("\n")}
           </h2>
           <p className="mt-3 text-[15px] sm:text-[16px] text-[#5E6675] leading-relaxed">
             {lang === "VIE"
-              ? "Chọn nhanh một đề tài hoặc tự nhập ý tưởng dự án THPT của riêng bạn để xem cách DingDongTech chuyển hóa ý tưởng thành bản đặc tả kỹ thuật chuẩn."
-              : "Pick a preset or enter your own high school project idea to see how DingDongTech turns concepts into an engineering-ready specification."}
+              ? "Chọn đề tài hoặc nhập ý tưởng của riêng bạn để xem bản đặc tả kỹ thuật."
+              : "Pick a preset or enter your own idea to generate a technical blueprint."}
           </p>
         </div>
 
@@ -166,7 +166,7 @@ ${activePreset.roadmap.map((r) => `- ${r.step}: ${r.detail}`).join("\n")}
               <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0B0F19] mb-4">
                 <Sparkles className="w-4 h-4 text-[#FF6B00]" />
                 <span>
-                  {lang === "VIE" ? "Đề tài dự án mẫu (THPT)" : "Preset Student Ideas"}
+                  {lang === "VIE" ? "Đề tài dự án mẫu" : "Preset Project Ideas"}
                 </span>
               </div>
 

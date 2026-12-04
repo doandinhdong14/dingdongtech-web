@@ -10,13 +10,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DingDongTech — Hệ sinh thái Đào tạo AI & Vibecoding cho Học sinh THPT",
+  title: "DingDongTech — Hệ sinh thái Đào tạo AI & Vibecoding",
   description:
-    "Hệ sinh thái giáo dục công nghệ tại Việt Nam: Chương trình Đào tạo AI & Vibecoding THPT trong 08 tuần, DingDongSpeak và DingDong LMS Portal.",
+    "Hệ sinh thái giáo dục công nghệ tại Hà Nội & Online cho học sinh THCS, THPT và sinh viên: Đào tạo AI & Vibecoding, DingDongSpeak và DingDong LMS.",
   keywords: [
     "DingDongTech",
-    "Vibecoding THPT",
-    "Đào tạo AI học sinh cấp 3",
+    "Vibecoding",
+    "Đào tạo AI THCS THPT Sinh viên",
     "DingDongSpeak",
     "DingDong LMS",
     "KHKT AI",

@@ -56,9 +56,6 @@ function NewsArticleCard({
           <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.02em] leading-snug text-[#0B0F19]">
             {article.title}
           </h3>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-[#5E6675]">
-            {article.excerpt}
-          </p>
         </div>
       </div>
 
@@ -222,14 +219,13 @@ export default function NewsPage() {
               <div className="max-w-xl">
                 <div className="inline-flex items-center gap-2 text-[12px] font-mono uppercase tracking-wider text-[#FF6B00] mb-2">
                   <Mail className="w-4 h-4" />
-                  <span>Bản tin AI THPT Hàng tuần</span>
+                  <span>Bản tin AI Hàng tuần</span>
                 </div>
                 <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[#0B0F19]">
                   Nhận tổng hợp tin AI thế giới &amp; lịch khai giảng mới nhất
                 </h3>
                 <p className="mt-2 text-[14.5px] text-[#5E6675]">
-                  Dành cho phụ huynh và học sinh quan tâm xu hướng công nghệ giáo
-                  dục, cuộc thi KHKT và cập nhật sản phẩm từ DingDongTech.
+                  Dành cho học sinh, sinh viên và phụ huynh quan tâm AI &amp; Vibecoding.
                 </p>
               </div>
 

@@ -4,45 +4,45 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Calendar,
   CheckCircle2,
   Layers,
   Mic,
+  Plus,
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
 import { PageHero } from "@/components/PageHero";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CurriculumSessions } from "@/components/CurriculumSessions";
 import {
   COURSE_FORMATS,
   CURRICULUM_TRACKS,
   FAQS,
-  WEEKLY_SYLLABUS,
 } from "@/data/content";
 
 const STUDENT_PROJECT_MILESTONES = [
   {
-    code: "Dự án 01 • Tuần 03",
-    title: "Web Portfolio Cá Nhân & Case Study",
+    code: "Giai đoạn 1",
+    title: "4 Mini-App Nền tảng",
     description:
-      "Trang hồ sơ năng lực chuẩn editorial công nghệ xuất bản trên tên miền riêng, sẵn sàng cho xét tuyển đại học và câu lạc bộ STEM.",
-    image: "/images/hero-studio.webp",
-    imageAlt: "Hồ sơ dự án công nghệ xây dựng tại Studio Lab DingDongTech",
+      "Portfolio, Pomodoro LocalStorage, Game Từ vựng & Flashcard AI.",
+    image: "/images/illus-vibecoding-flow.jpg",
+    imageAlt: "Minh họa quy trình 4 giai đoạn xây dựng sản phẩm Vibecoding",
   },
   {
-    code: "Dự án 02 • Tuần 05",
-    title: "Ứng dụng Học tập tích hợp Gemini & Supabase",
+    code: "Giai đoạn 2",
+    title: "Sản phẩm lõi Full-stack & RAG",
     description:
-      "Web App AI có khả năng lưu lịch sử ôn tập, chấm chữa bài tập thông minh và kiểm soát prompt chống ảo giác.",
-    image: "/images/hero-vibecode.webp",
-    imageAlt: "Trạm làm việc Vibecoding xây dựng ứng dụng Gemini & Supabase",
+      "Đăng nhập Supabase RLS, đọc tài liệu riêng (RAG) & Guardrails.",
+    image: "/images/illus-ai-architecture.jpg",
+    imageAlt: "Minh họa kiến trúc AI Agent, RAG và Guardrails",
   },
   {
-    code: "Dự án 03 • Tuần 08",
-    title: "Sản phẩm Mũi nhọn KHKT & Thuyết trình Demo Day",
+    code: "Giai đoạn 3–4",
+    title: "Sản phẩm v2.0 & Demo Day",
     description:
-      "Dự án tự chọn giải quyết bài toán thực tế trường học hoặc thi KHKT, được bảo vệ trực tiếp trước hội đồng cố vấn và phụ huynh.",
+      "AI Agent, Evals, tối ưu chi phí token & bảo vệ trực tiếp tại Demo Day.",
     image: "/images/student-demoday.webp",
-    imageAlt: "Học sinh THPT thuyết trình sản phẩm AI tại Demo Day",
+    imageAlt: "Học viên thuyết trình sản phẩm AI tại Demo Day",
   },
 ];
 
@@ -50,12 +50,20 @@ export default function CoursesPage() {
   const [selectedTrackId, setSelectedTrackId] = useState(
     CURRICULUM_TRACKS[0].id
   );
-  const [selectedWeekIndex, setSelectedWeekIndex] = useState(0);
+  const [openModuleKeys, setOpenModuleKeys] = useState<Record<string, boolean>>({});
+  const [openFaqIds, setOpenFaqIds] = useState<Record<string, boolean>>({});
 
   const activeTrack =
     CURRICULUM_TRACKS.find((t) => t.id === selectedTrackId) ??
     CURRICULUM_TRACKS[0];
-  const activeWeek = WEEKLY_SYLLABUS[selectedWeekIndex] ?? WEEKLY_SYLLABUS[0];
+
+  const toggleModule = (key: string) => {
+    setOpenModuleKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleFaq = (id: string) => {
+    setOpenFaqIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <SiteShell>
@@ -64,21 +72,21 @@ export default function CoursesPage() {
           <PageHero
             badge={
               lang === "VIE"
-                ? "Chương trình Đào tạo Flagship • Lớp 10–12"
-                : "Flagship Training • Grades 10–12"
+                ? "Chương trình Đào tạo Flagship • THCS, THPT & Sinh viên"
+                : "Flagship Training • Middle School, High School & University"
             }
             title={
               lang === "VIE"
-                ? "Đào tạo AI & Vibecoding THPT trong 08 tuần"
-                : "High School AI & Vibecoding in 08 Weeks"
+                ? "Đào tạo AI & Vibecoding thực chiến trong 08 tuần"
+                : "Applied AI & Vibecoding in 08 Weeks"
             }
             subtitle={
               lang === "VIE"
-                ? "Từ con số 0 về lập trình, học sinh lớp 10–12 làm chủ tư duy thiết kế hệ thống, điều phối mô hình AI chuyên sâu và tự tay xuất bản tối thiểu 03+ sản phẩm web & AI chạy thật."
-                : "From zero coding experience, grades 10–12 master systems architecture, AI orchestration, and deploy 03+ live production web apps."
+                ? "Dành cho học sinh THCS, THPT và sinh viên đại học: làm chủ Vibecoding và tự tay xuất bản sản phẩm AI chạy thật sau 16 buổi."
+                : "For middle school, high school, and university learners: master Vibecoding and ship real AI apps in 16 sessions."
             }
             image="/images/students-collab.webp"
-            imageAlt="Học sinh THPT thực hành Vibecoding tại DingDongTech"
+            imageAlt="Học viên thực hành Vibecoding tại DingDongTech"
             primaryCtaLabel={
               lang === "VIE"
                 ? "ĐĂNG KÝ TƯ VẤN & TEST ĐẦU VÀO"
@@ -88,9 +96,9 @@ export default function CoursesPage() {
               openRegister("Trang Khóa học — Đăng ký đánh giá năng lực")
             }
             secondaryCtaLabel={
-              lang === "VIE" ? "Xem giáo trình 08 tuần" : "View 8-week syllabus"
+              lang === "VIE" ? "Xem giáo trình 16 buổi" : "View 16-session syllabus"
             }
-            secondaryCtaHref="#syllabus-8-weeks"
+            secondaryCtaHref="#giao-trinh-16-buoi"
             stats={[
               { label: "Thời lượng chuẩn", value: "08 tuần" },
               { label: "Sản phẩm đầu ra", value: "03+ dự án" },
@@ -163,23 +171,45 @@ export default function CoursesPage() {
                       {activeTrack.description}
                     </p>
 
-                    <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {activeTrack.modules.map((mod) => (
-                        <div
-                          key={mod.code}
-                          className="p-4 rounded-xl bg-white border border-[#E6E8EE]"
-                        >
-                          <span className="inline-block font-mono text-[12px] font-bold text-[#9BC110] mb-1">
-                            MODULE {mod.code}
-                          </span>
-                          <h4 className="text-[15.5px] font-semibold text-[#0B0F19]">
-                            {mod.title}
-                          </h4>
-                          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5E6675]">
-                            {mod.detail}
-                          </p>
-                        </div>
-                      ))}
+                    <div className="mt-6 rounded-xl border border-[#E6E8EE] bg-white divide-y divide-[#E6E8EE] overflow-hidden">
+                      {activeTrack.modules.map((mod) => {
+                        const key = `${activeTrack.id}-${mod.code}`;
+                        const isOpen = !!openModuleKeys[key];
+                        return (
+                          <div key={mod.code}>
+                            <button
+                              type="button"
+                              onClick={() => toggleModule(key)}
+                              aria-expanded={isOpen}
+                              className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F6F8]/70 transition-colors cursor-pointer"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="font-mono text-[12px] font-bold text-[#9BC110] shrink-0">
+                                  {mod.code}
+                                </span>
+                                <span className="text-[15px] font-semibold text-[#0B0F19]">
+                                  {mod.title}
+                                </span>
+                              </div>
+                              <span
+                                className={`w-6 h-6 rounded-full bg-[#F5F6F8] border border-[#E6E8EE] inline-flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                                  isOpen ? "rotate-45" : "rotate-0"
+                                }`}
+                                aria-hidden="true"
+                              >
+                                <Plus className="w-3.5 h-3.5 text-[#0B0F19]" />
+                              </span>
+                            </button>
+                            <div className="accordion-grid" data-open={isOpen}>
+                              <div className="accordion-inner">
+                                <p className="px-4 pb-3.5 pt-0.5 text-[13.5px] leading-relaxed text-[#5E6675]">
+                                  {mod.detail}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -284,110 +314,8 @@ export default function CoursesPage() {
               </div>
             </section>
 
-            {/* Section 3: Detailed 8-Week Interactive Syllabus */}
-            <section id="syllabus-8-weeks" className="mt-20 pt-4">
-              <div className="reveal-up max-w-2xl mb-10">
-                <p className="text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-2">
-                  03 • Giáo trình chi tiết từng tuần
-                </p>
-                <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-tight text-[#0B0F19]">
-                  Lộ trình 08 Tuần Vibecode Zero-to-One
-                </h2>
-                <p className="mt-3 text-[15px] text-[#5E6675] leading-relaxed">
-                  Bấm chọn từng tuần để xem nội dung bài học, số buổi thực hành và sản
-                  phẩm bàn giao cụ thể học viên hoàn thành sau mỗi giai đoạn.
-                </p>
-              </div>
-
-              <div className="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                {/* Left: 8 Weeks Selector List */}
-                <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
-                  {WEEKLY_SYLLABUS.map((w, idx) => {
-                    const isSelected = idx === selectedWeekIndex;
-                    return (
-                      <button
-                        key={w.week}
-                        type="button"
-                        onClick={() => setSelectedWeekIndex(idx)}
-                        className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                          isSelected
-                            ? "bg-[#070B14] text-white border-[#070B14]"
-                            : "bg-[#F5F6F8] text-[#0B0F19] border-[#E6E8EE] hover:bg-[#ECEFF4]"
-                        }`}
-                      >
-                        <span
-                          className={`block font-mono text-[11.5px] font-bold ${
-                            isSelected ? "text-[#D4F638]" : "text-[#9BC110]"
-                          }`}
-                        >
-                          {w.week}
-                        </span>
-                        <span className="block mt-1 text-[13.5px] font-semibold leading-snug line-clamp-2">
-                          {w.phase}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Right: Active Week Detail */}
-                <div className="lg:col-span-7 bg-[#F5F6F8] border border-[#E6E8EE] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                      <span className="px-3 py-1 rounded-full bg-[#D4F638] text-[#0B0F19] text-[12px] font-bold">
-                        {activeWeek.week} • {activeWeek.phase}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-mono text-[#5E6675]">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {activeWeek.sessions}
-                      </span>
-                    </div>
-
-                    <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[#0B0F19]">
-                      {activeWeek.title}
-                    </h3>
-
-                    <ul className="mt-6 space-y-3">
-                      {activeWeek.topics.map((topic, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#E6E8EE]"
-                        >
-                          <span className="w-6 h-6 rounded-md bg-[#F5F6F8] border border-[#E6E8EE] font-mono text-[12px] font-bold text-[#0B0F19] inline-flex items-center justify-center shrink-0">
-                            {idx + 1}
-                          </span>
-                          <span className="text-[14.5px] leading-relaxed text-[#0B0F19]">
-                            {topic}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-6 pt-5 border-t border-[#E6E8EE] flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[11.5px] font-mono uppercase tracking-wider text-[#5E6675]">
-                        Sản phẩm đầu ra của tuần
-                      </p>
-                      <p className="text-[15px] font-semibold text-[#0B0F19]">
-                        {activeWeek.deliverable}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openRegister(`Tư vấn giáo trình ${activeWeek.week}`)
-                      }
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B0F19] hover:bg-[#0B0F19]/90 text-white text-[13px] font-semibold cursor-pointer"
-                    >
-                      <span>Nhận đề cương PDF</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
+            {/* Section 3: Detailed 16-Session Curriculum */}
+            <CurriculumSessions />
 
             {/* Section 4: Class Formats & Ecosystem Perks */}
             <section className="mt-20">
@@ -510,20 +438,39 @@ export default function CoursesPage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {FAQS.map((faq) => (
-                  <div
-                    key={faq.id}
-                    className="reveal-up p-6 rounded-2xl bg-[#F5F6F8] border border-[#E6E8EE]"
-                  >
-                    <h3 className="text-[16px] font-semibold text-[#0B0F19]">
-                      {faq.question}
-                    </h3>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-[#5E6675]">
-                      {faq.answer}
-                    </p>
-                  </div>
-                ))}
+              <div className="rounded-2xl border border-[#E6E8EE] bg-white divide-y divide-[#E6E8EE] overflow-hidden">
+                {FAQS.map((faq) => {
+                  const isOpen = !!openFaqIds[faq.id];
+                  return (
+                    <div key={faq.id}>
+                      <button
+                        type="button"
+                        onClick={() => toggleFaq(faq.id)}
+                        aria-expanded={isOpen}
+                        className="w-full px-5 sm:px-7 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#F5F6F8]/70 transition-colors cursor-pointer"
+                      >
+                        <span className="text-[15.5px] font-semibold text-[#0B0F19]">
+                          {faq.question}
+                        </span>
+                        <span
+                          className={`w-7 h-7 rounded-full bg-[#F5F6F8] border border-[#E6E8EE] inline-flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                            isOpen ? "rotate-45" : "rotate-0"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <Plus className="w-4 h-4 text-[#0B0F19]" />
+                        </span>
+                      </button>
+                      <div className="accordion-grid" data-open={isOpen}>
+                        <div className="accordion-inner">
+                          <p className="px-5 sm:px-7 pb-5 pt-0.5 text-[14px] leading-relaxed text-[#5E6675]">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
@@ -536,11 +483,11 @@ export default function CoursesPage() {
                   className="h-9 sm:h-10 w-auto mb-5"
                 />
                 <h2 className="text-[26px] sm:text-[34px] font-semibold tracking-tight leading-tight">
-                  Sẵn sàng xây dựng 03+ sản phẩm AI đầu tay trong 08 tuần?
+                  Sẵn sàng xây dựng sản phẩm AI đầu tay trong 16 buổi?
                 </h2>
                 <p className="mt-3 text-[15px] text-white/75 leading-relaxed">
-                  Đăng ký buổi tư vấn 1-1 miễn phí để cố vấn đánh giá định hướng, xếp
-                  lớp phù hợp khối lớp 10–12 và gửi lịch khai giảng gần nhất.
+                  Đăng ký tư vấn 1-1 miễn phí để chọn lộ trình phù hợp (THCS, THPT hoặc
+                  Sinh viên Đại học) tại Hà Nội hoặc Online.
                 </p>
               </div>
 

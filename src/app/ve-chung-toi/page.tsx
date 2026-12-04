@@ -16,25 +16,25 @@ import { BrandLogo } from "@/components/BrandLogo";
 
 const STUDIO_GALLERY = [
   {
-    image: "/images/hero-studio.webp",
-    alt: "Không gian Studio Lab kính hiện đại của DingDongTech tại Hà Nội",
-    badge: "Studio Lab Hà Nội",
+    image: "/images/campus-nguyenvanhuyen.jpg",
+    alt: "Studio Lab Cơ sở 1 tại Số 10, Ngõ 10 Nguyễn Văn Huyên, Nghĩa Đô, Cầu Giấy, Hà Nội",
+    badge: "Cơ sở 1 • Cầu Giấy",
     caption:
-      "Không gian học tập thiết kế theo chuẩn studio công nghệ với trạm thực hành nhóm và khu vực trình diễn sản phẩm.",
+      "Số 10, Ngõ 10 Nguyễn Văn Huyên, Phường Nghĩa Đô, Quận Cầu Giấy, Hà Nội.",
   },
   {
-    image: "/images/students-collab.webp",
-    alt: "Học sinh THPT hợp tác xây dựng ứng dụng AI theo nhóm",
-    badge: "Học tập Thực chiến",
+    image: "/images/campus-nguyunhukontum.jpg",
+    alt: "Không gian học tập Cơ sở 2 tại Ngõ 68 Ngụy Như Kon Tum, Nhân Chính, Thanh Xuân, Hà Nội",
+    badge: "Cơ sở 2 • Thanh Xuân",
     caption:
-      "Học viên lớp 10–12 trao đổi kiến trúc tính năng và kiểm thử sản phẩm trực tiếp cùng cố vấn kỹ thuật.",
+      "Ngõ 68 Ngụy Như Kon Tum, Phường Nhân Chính, Quận Thanh Xuân, Hà Nội.",
   },
   {
     image: "/images/student-demoday.webp",
-    alt: "Học sinh THPT thuyết trình sản phẩm AI tại Demo Day",
+    alt: "Học viên thuyết trình sản phẩm AI tại Demo Day",
     badge: "Ngày hội Demo Day",
     caption:
-      "Cột mốc tổng kết 08 tuần nơi học sinh tự tin bảo vệ ứng dụng vận hành thực tế trước hội đồng và phụ huynh.",
+      "Cột mốc tổng kết 16 buổi nơi học viên bảo vệ sản phẩm Live trước hội đồng và phụ huynh.",
   },
 ];
 
@@ -42,17 +42,17 @@ const MENTOR_PILLARS = [
   {
     role: "Cố vấn Kỹ thuật AI & Full-Stack",
     detail:
-      "Các kỹ sư phần mềm thực chiến trực tiếp hướng dẫn đọc cấu trúc mã nguồn, tối ưu API và đảm bảo tính ổn định sản phẩm.",
+      "Kỹ sư phần mềm trực tiếp hướng dẫn kiến trúc, tối ưu AI API, RAG và bảo mật sản phẩm.",
   },
   {
-    role: "Chuyên gia Sư phạm THPT & KHKT",
+    role: "Chuyên gia Sư phạm & Nghiên cứu",
     detail:
-      "Đồng hành chuyển hóa ý tưởng học đường thành đề tài có cấu trúc khoa học, số liệu thử nghiệm thuyết phục cho xét tuyển.",
+      "Đồng hành chuyển hóa ý tưởng cho học sinh THCS, THPT và sinh viên thành dự án thực tế.",
   },
   {
     role: "Cố vấn Ngoại ngữ & Thuyết trình",
     detail:
-      "Kết hợp nền tảng DingDong Speak & Bee IELTS giúp học sinh tự tin trình bày sản phẩm công nghệ bằng cả tiếng Việt và tiếng Anh.",
+      "Kết hợp DingDong Speak & Bee IELTS luyện thuyết trình Demo Day song ngữ.",
   },
 ];
 
@@ -65,16 +65,16 @@ export default function AboutPage() {
             badge={lang === "VIE" ? "Về DingDongTech" : "About DingDongTech"}
             title={
               lang === "VIE"
-                ? "Chuẩn hóa năng lực AI & Vibecoding cho thế hệ THPT Việt Nam"
-                : "Standardizing Applied AI & Vibecoding for High Schoolers"
+                ? "Chuẩn hóa năng lực AI & Vibecoding cho thế hệ trẻ Việt Nam"
+                : "Standardizing Applied AI & Vibecoding for Young Builders"
             }
             subtitle={
               lang === "VIE"
-                ? "DingDongTech kết nối đào tạo Vibecoding thực chiến, hệ sinh thái sản phẩm AI học đường và cổng quản trị DingDong LMS để giúp học sinh lớp 10–12 làm chủ công nghệ từ sớm."
-                : "DingDongTech unites hands-on Vibecoding education, an AI student product suite, and DingDong LMS."
+                ? "Đào tạo Vibecoding thực chiến cho học sinh THCS, THPT và sinh viên đại học tại 2 cơ sở Hà Nội & Online."
+                : "Hands-on Vibecoding for middle school, high school, and university students across 2 Hanoi campuses & Online."
             }
-            image="/images/hero-studio.webp"
-            imageAlt="Không gian Studio Lab của DingDongTech tại Hà Nội"
+            image="/images/campus-nguyenvanhuyen.jpg"
+            imageAlt="Không gian Studio Lab của DingDongTech tại Cầu Giấy, Hà Nội"
             primaryCtaLabel={
               lang === "VIE"
                 ? "ĐĂNG KÝ TƯ VẤN LỘ TRÌNH"
@@ -216,7 +216,7 @@ export default function AboutPage() {
                   </div>
 
                   <div className="mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-[13px]">
-                    <span className="text-white/65">Liên hệ hợp tác trường THPT:</span>
+                    <span className="text-white/65">Liên hệ hợp tác trường học &amp; CLB:</span>
                     <a
                       href="mailto:hello@dingdongtech.vn"
                       className="font-mono text-[#D4F638] hover:underline"
@@ -261,9 +261,8 @@ export default function AboutPage() {
                   Đồng hành cùng học sinh từ ý tưởng đầu tiên đến Demo Day
                 </h2>
                 <p className="text-[15px] text-white/75 leading-relaxed">
-                  Đội ngũ cố vấn kỹ thuật và chuyên gia giáo dục của DingDongTech luôn
-                  sẵn sàng đánh giá năng lực đầu vào miễn phí và tư vấn lộ trình phù
-                  hợp nhất cho từng khối lớp 10, 11, 12.
+                  Đội ngũ cố vấn của DingDongTech sẵn sàng đánh giá đầu vào và tư vấn
+                  lộ trình phù hợp cho học sinh THCS, THPT và sinh viên đại học.
                 </p>
               </div>
 

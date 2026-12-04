@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
 import { CURRICULUM_TRACKS, Language } from "@/data/content";
 
 interface CurriculumTabsProps {
@@ -12,8 +12,13 @@ interface CurriculumTabsProps {
 
 export function CurriculumTabs({ lang, onOpenRegister }: CurriculumTabsProps) {
   const [activeId, setActiveId] = useState(CURRICULUM_TRACKS[0].id);
+  const [openModuleKeys, setOpenModuleKeys] = useState<Record<string, boolean>>({});
   const track =
     CURRICULUM_TRACKS.find((item) => item.id === activeId) ?? CURRICULUM_TRACKS[0];
+
+  const toggleModule = (key: string) => {
+    setOpenModuleKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   return (
     <section
@@ -31,17 +36,17 @@ export function CurriculumTabs({ lang, onOpenRegister }: CurriculumTabsProps) {
             </p>
             <h2 className="text-[32px] sm:text-[42px] font-semibold tracking-[-0.025em] leading-[1.15] text-[#0B0F19]">
               {lang === "VIE"
-                ? "Lộ trình Đào tạo AI & Vibecoding THPT"
-                : "High School AI & Vibecoding Tracks"}
+                ? "Lộ trình Đào tạo AI & Vibecoding"
+                : "AI & Vibecoding Training Tracks"}
             </h2>
             <Link
-              href="/khoa-hoc"
+              href="/khoa-hoc#giao-trinh-16-buoi"
               className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B0F19] hover:text-[#FF6B00] transition-colors"
             >
               <span>
                 {lang === "VIE"
-                  ? "Xem chi tiết trang Khóa học & giáo trình 08 tuần"
-                  : "View full 08-week course syllabus"}
+                  ? "Xem chi tiết giáo trình 16 buổi"
+                  : "View full 16-session syllabus"}
               </span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
@@ -86,7 +91,7 @@ export function CurriculumTabs({ lang, onOpenRegister }: CurriculumTabsProps) {
 
         {/* Content Grid 8/4 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Card (8/12): Modules + Tools */}
+          {/* Left Card (8/12): Collapsible Modules + Tools */}
           <div className="reveal-up lg:col-span-8 bg-white border border-[#E6E8EE] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -101,28 +106,51 @@ export function CurriculumTabs({ lang, onOpenRegister }: CurriculumTabsProps) {
               <h3 className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[#0B0F19]">
                 {track.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#5E6675]">
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#5E6675]">
                 {track.description}
               </p>
 
-              {/* 4 Modules Grid */}
-              <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {track.modules.map((mod) => (
-                  <div
-                    key={mod.code}
-                    className="p-4 rounded-xl bg-[#F5F6F8] border border-[#E6E8EE]"
-                  >
-                    <span className="inline-block font-mono text-[12px] font-bold text-[#9BC110] mb-1.5">
-                      MODULE {mod.code}
-                    </span>
-                    <h4 className="text-[15.5px] font-semibold text-[#0B0F19]">
-                      {mod.title}
-                    </h4>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5E6675]">
-                      {mod.detail}
-                    </p>
-                  </div>
-                ))}
+              {/* 4 Compact Click-to-Expand Modules */}
+              <div className="mt-6 rounded-xl border border-[#E6E8EE] bg-[#F5F6F8] divide-y divide-[#E6E8EE] overflow-hidden">
+                {track.modules.map((mod) => {
+                  const key = `${track.id}-${mod.code}`;
+                  const isOpen = !!openModuleKeys[key];
+                  return (
+                    <div key={mod.code} className="bg-white">
+                      <button
+                        type="button"
+                        onClick={() => toggleModule(key)}
+                        aria-expanded={isOpen}
+                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F6F8]/70 transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="font-mono text-[12px] font-bold text-[#9BC110] shrink-0">
+                            {mod.code}
+                          </span>
+                          <span className="text-[15px] font-semibold text-[#0B0F19] truncate sm:whitespace-normal">
+                            {mod.title}
+                          </span>
+                        </div>
+                        <span
+                          className={`w-6 h-6 rounded-full bg-[#F5F6F8] border border-[#E6E8EE] inline-flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                            isOpen ? "rotate-45" : "rotate-0"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <Plus className="w-3.5 h-3.5 text-[#0B0F19]" />
+                        </span>
+                      </button>
+
+                      <div className="accordion-grid" data-open={isOpen}>
+                        <div className="accordion-inner">
+                          <p className="px-4 pb-3.5 pt-0.5 text-[13.5px] leading-relaxed text-[#5E6675]">
+                            {mod.detail}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -184,7 +212,9 @@ export function CurriculumTabs({ lang, onOpenRegister }: CurriculumTabsProps) {
 
             <div className="mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-[12.5px] font-mono text-white/65">
               <span>DingDong LMS Tracking</span>
-              <span className="text-[#D4F638]">04 Milestones</span>
+              <span className="text-[#D4F638]">
+                {track.id === "zero-to-one" ? "04 Phases • 16 Sessions" : "04 Milestones"}
+              </span>
             </div>
           </div>
         </div>
@@ -192,4 +222,3 @@ export function CurriculumTabs({ lang, onOpenRegister }: CurriculumTabsProps) {
     </section>
   );
 }
-

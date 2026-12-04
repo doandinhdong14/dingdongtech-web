@@ -35,8 +35,8 @@ export function FaqBar({ lang }: FaqBarProps) {
               </span>
               <span className="block mt-1 text-[13.5px] text-[#5E6675]">
                 {lang === "VIE"
-                  ? "Giải đáp dành cho học sinh THPT & phụ huynh trước khi nhập học"
-                  : "Answers for high school students and parents before enrollment"}
+                  ? "Giải đáp dành cho học sinh, sinh viên & phụ huynh trước khi nhập học"
+                  : "Answers for students and parents before enrollment"}
               </span>
             </div>
 

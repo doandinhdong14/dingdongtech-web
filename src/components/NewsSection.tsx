@@ -117,9 +117,6 @@ export function NewsSection({ lang, onSelectArticle }: NewsSectionProps) {
                   <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.02em] leading-snug text-[#0B0F19]">
                     {article.title}
                   </h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-[#5E6675]">
-                    {article.excerpt}
-                  </p>
                 </div>
               </div>
 

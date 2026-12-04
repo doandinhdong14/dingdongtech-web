@@ -24,7 +24,7 @@ export function SiteShell({ children }: SiteShellProps) {
   const [lang, setLang] = useState<Language>("VIE");
   const [registerOpen, setRegisterOpen] = useState(false);
   const [registerSource, setRegisterSource] = useState(
-    "Chương trình Đào tạo AI & Vibecoding THPT"
+    "Chương trình Đào tạo AI & Vibecoding"
   );
   const [infoModal, setInfoModal] = useState<InfoModalState>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -73,7 +73,7 @@ export function SiteShell({ children }: SiteShellProps) {
   }, []);
 
   const openRegister = (source?: string) => {
-    setRegisterSource(source || "Chương trình Đào tạo AI & Vibecoding THPT");
+    setRegisterSource(source || "Chương trình Đào tạo AI & Vibecoding");
     setRegisterOpen(true);
   };
 

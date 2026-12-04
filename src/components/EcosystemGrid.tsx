@@ -22,8 +22,8 @@ export function EcosystemGrid({
       : "Three Pillars. One Unified Ecosystem";
   const subtitle =
     lang === "VIE"
-      ? "DingDongTech kết hợp đào tạo công nghệ thực chiến với hệ sinh thái sản phẩm AI (DingDong Speak, Bee IELTS, DingDong HSK, DingDong Note, DingDong Healthcare, DingDong Gift) và DingDong LMS."
-      : "DingDongTech unites hands-on AI & Vibecoding education with AI learning products and a transparent learning operating system.";
+      ? "Kết hợp đào tạo Vibecoding thực chiến, công cụ AI học tập và DingDong LMS."
+      : "Uniting hands-on AI & Vibecoding education with AI learning tools and DingDong LMS.";
 
   return (
     <section id="ecosystem" className="py-20 sm:py-24 bg-white">

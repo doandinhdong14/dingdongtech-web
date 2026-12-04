@@ -111,6 +111,25 @@ export interface SyllabusWeek {
   topics: string[];
 }
 
+export interface CurriculumPhase {
+  id: string;
+  phaseLabel: string;
+  sessionRange: string;
+  title?: string;
+  goal?: string;
+}
+
+export interface CurriculumSession {
+  sessionNumber: number;
+  code: string;
+  phaseId: string;
+  weekLabel: string;
+  title: string;
+  theory: string;
+  nodes: { label: string; detail: string }[];
+  deliverable: string;
+}
+
 export interface CourseFormatCard {
   id: string;
   title: string;
@@ -173,8 +192,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       ENG: ["With DingDongTech,", "build the AI pioneer generation"],
     },
     description: {
-      VIE: "Với định hướng chuẩn hóa năng lực trí tuệ nhân tạo cho học sinh THPT, DingDongTech phát triển chương trình đào tạo Vibecoding thực chiến cùng hệ sinh thái nền tảng học tập thông minh, kiến tạo lợi thế cạnh tranh bền vững cho thế hệ trẻ.",
-      ENG: "Committed to standardizing applied AI literacy for high school students in Vietnam, DingDongTech delivers hands-on Vibecoding training and a connected learning ecosystem that builds lasting advantages.",
+      VIE: "Đào tạo AI & Vibecoding thực chiến cho học sinh THCS, THPT và sinh viên đại học cùng hệ sinh thái học tập thông minh.",
+      ENG: "Applied AI & Vibecoding training for middle school, high school, and university students with an integrated AI learning suite.",
     },
   },
   {
@@ -186,21 +205,21 @@ export const HERO_SLIDES: HeroSlide[] = [
       ENG: ["Systems Thinking.", "Master Applied Vibecoding"],
     },
     description: {
-      VIE: "Vượt qua rào cản ghi nhớ cú pháp thuần túy. Học viên được rèn luyện tư duy thiết kế sản phẩm, điều phối mô hình AI chuyên sâu và triển khai ứng dụng vận hành thực tế trong 08 tuần.",
-      ENG: "Move beyond rote syntax memorization. Students learn product architecture, multi-model AI orchestration, and ship live production applications in just 08 weeks.",
+      VIE: "Rèn tư duy thiết kế sản phẩm, điều phối AI và triển khai ứng dụng chạy thật trong 08 tuần.",
+      ENG: "Learn product architecture, AI orchestration, and ship live production applications in 08 weeks.",
     },
   },
   {
     id: "slide-3",
     image: "/images/students-collab.webp",
-    alt: "Học sinh THPT hợp tác xây dựng sản phẩm công nghệ tại DingDongTech",
+    alt: "Học viên hợp tác xây dựng sản phẩm công nghệ tại DingDongTech",
     titleLines: {
       VIE: ["Từ ý tưởng học thuật", "đến sản phẩm công nghệ thực tiễn"],
       ENG: ["From academic ideas", "to real-world tech products"],
     },
     description: {
-      VIE: "Kết nối đồng bộ giữa chương trình đào tạo AI THPT, DingDongSpeak, Bee IELTS, DingDong HSK, DingDong Note, DingDong Healthcare và DingDong LMS trong một hệ sinh thái duy nhất.",
-      ENG: "Seamlessly uniting High School AI Training, DingDongSpeak, Bee IELTS, DingDong HSK, DingDong Note, DingDong Healthcare, and DingDong LMS in one ecosystem.",
+      VIE: "Kết nối đồng bộ Đào tạo AI & Vibecoding, DingDongSpeak, Bee IELTS, DingDong HSK, Note, Healthcare và LMS.",
+      ENG: "Uniting AI & Vibecoding Training, DingDongSpeak, Bee IELTS, DingDong HSK, Note, Healthcare, and DingDong LMS.",
     },
   },
 ];
@@ -212,13 +231,13 @@ export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
       VIE: "01 • Chương trình trọng tâm",
       ENG: "01 • Flagship Program",
     },
-    title: "Đào tạo AI & Vibecoding THPT",
+    title: "Đào tạo AI & Vibecoding",
     description: {
-      VIE: "Lộ trình 08 tuần dành riêng cho học sinh lớp 10–12 xây dựng ứng dụng web, trợ lý AI và hồ sơ dự án thực tế mà không yêu cầu nền tảng lập trình trước.",
-      ENG: "An 08-week track for grades 10–12 to build real web apps, AI assistants, and tech portfolios with zero prior coding background required.",
+      VIE: "Lộ trình 16 buổi (08 tuần) cho THCS, THPT & sinh viên tự tay xây dựng web app và trợ lý AI chạy thật.",
+      ENG: "A 16-session (08-week) track for middle school, high school, and university learners to build real AI apps.",
     },
     image: "/images/students-collab.webp",
-    imageAlt: "Học sinh THPT thực hành nhóm cùng mentor tại phòng lab",
+    imageAlt: "Học viên thực hành nhóm cùng mentor tại phòng lab",
     actionType: "scroll",
     ctaLabel: {
       VIE: "Xem lộ trình đào tạo",
@@ -278,7 +297,7 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     highlights: [
       "Chấm điểm phát âm từng âm vị & ngữ điệu theo thời gian thực",
       "Nhập vai hội đồng giám khảo KHKT & phỏng vấn tuyển sinh",
-      "Kho chủ đề STEM, AI và giao tiếp đời sống cho học sinh THPT",
+      "Kho chủ đề STEM, AI và giao tiếp thực tế cho học sinh, sinh viên",
     ],
     status: "Đang vận hành",
     externalUrl: "https://dingdongspeak.com",
@@ -347,7 +366,7 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     highlights: [
       "Nhắc lịch nghỉ mắt Pomodoro & giãn cơ khi học máy tính",
       "Nhật ký theo dõi giấc ngủ, năng lượng và áp lực ôn thi",
-      "Gợi ý thực đơn & thói quen lành mạnh cho lứa tuổi THPT",
+      "Gợi ý thực đơn & thói quen lành mạnh cho học sinh, sinh viên",
     ],
     status: "Đang triển khai",
     image: "/images/product-dingdong-healthcare.webp",
@@ -396,9 +415,9 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     description:
       "Công cụ hỗ trợ học sinh chuyển hóa ý tưởng học đường thành bản đặc tả prompt chuẩn kỹ thuật, chọn lọc AI & Tech Stack và lộ trình 4 bước xuất bản web thực tế.",
     highlights: [
-      "Kho đề tài mẫu chuẩn hóa theo năng lực học sinh THPT",
+      "Kho đề tài mẫu phù hợp THCS, THPT & sinh viên đại học",
       "Sinh tệp đặc tả blueprint_<slug>.md có thể sao chép ngay",
-      "Tích hợp trực tiếp vào giáo trình thực hành 12 buổi lab",
+      "Tích hợp trực tiếp vào giáo trình thực hành 16 buổi",
     ],
     status: "Đang vận hành",
     image: "/images/hero-vibecode.webp",
@@ -409,28 +428,28 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
 export const BENTO_GALLERY: ShowcaseGalleryItem[] = [
   {
     id: "gal-1",
-    image: "/images/hero-studio.webp",
-    alt: "Không gian Studio Lab kính hiện đại tại Hà Nội",
-    tag: { VIE: "AI Lab Hà Nội", ENG: "Hanoi AI Studio" },
+    image: "/images/campus-nguyenvanhuyen.jpg",
+    alt: "Studio Lab Cơ sở 1 tại Số 10 Ngõ 10 Nguyễn Văn Huyên, Cầu Giấy, Hà Nội",
+    tag: { VIE: "CS1 • Cầu Giấy", ENG: "Campus 1 • Cau Giay" },
     caption: {
-      VIE: "Phòng Lab chuẩn studio công nghệ với hệ thống trạm thực hành chuyên biệt",
-      ENG: "Modern glass-walled AI innovation lab equipped for collaborative sprints",
+      VIE: "Số 10, Ngõ 10 Nguyễn Văn Huyên, P. Nghĩa Đô, Q. Cầu Giấy, Hà Nội",
+      ENG: "10 Alley 10 Nguyen Van Huyen, Nghia Do, Cau Giay, Hanoi",
     },
   },
   {
     id: "gal-2",
-    image: "/images/students-collab.webp",
-    alt: "Nhóm học sinh lớp 10-12 hợp tác lập trình Vibecoding",
-    tag: { VIE: "Team Sprint", ENG: "Team Sprint" },
+    image: "/images/campus-nguyunhukontum.jpg",
+    alt: "Không gian học tập Cơ sở 2 tại Ngõ 68 Ngụy Như Kon Tum, Thanh Xuân, Hà Nội",
+    tag: { VIE: "CS2 • Thanh Xuân", ENG: "Campus 2 • Thanh Xuan" },
     caption: {
-      VIE: "Học viên lớp 10–12 thảo luận kiến trúc tính năng theo nhóm nhỏ 3–4 bạn",
-      ENG: "High school cohorts prototyping product flows in focused mentor-led pods",
+      VIE: "Ngõ 68 Ngụy Như Kon Tum, P. Nhân Chính, Q. Thanh Xuân, Hà Nội",
+      ENG: "Alley 68 Nguy Nhu Kon Tum, Nhan Chinh, Thanh Xuan, Hanoi",
     },
   },
   {
     id: "gal-3",
     image: "/images/student-demoday.webp",
-    alt: "Học sinh thuyết trình sản phẩm tại Demo Day",
+    alt: "Học viên thuyết trình sản phẩm tại Demo Day",
     tag: { VIE: "Demo Day", ENG: "Demo Day" },
     caption: {
       VIE: "Bảo vệ trực tiếp sản phẩm AI hoàn chỉnh trước hội đồng cố vấn và phụ huynh",
@@ -439,22 +458,22 @@ export const BENTO_GALLERY: ShowcaseGalleryItem[] = [
   },
   {
     id: "gal-4",
-    image: "/images/hero-vibecode.webp",
-    alt: "Trạm làm việc Vibecoding kết nối đa mô hình AI",
-    tag: { VIE: "Vibecode Station", ENG: "Vibecode Station" },
+    image: "/images/illus-vibecoding-flow.jpg",
+    alt: "Minh họa quy trình Vibecoding 4 giai đoạn",
+    tag: { VIE: "Vibecode Flow", ENG: "Vibecode Flow" },
     caption: {
-      VIE: "Quy trình đặc tả prompt chuẩn kỹ thuật kết hợp kiểm thử giao diện trực quan",
-      ENG: "Structured prompt specification paired with live full-stack iteration",
+      VIE: "Lộ trình 16 buổi từ UI siêu tốc đến Agent, Evals và Production v2.0",
+      ENG: "16-session roadmap from rapid UI to AI Agents, Evals, and Production v2.0",
     },
   },
   {
     id: "gal-5",
-    image: "/images/lms-modules.webp",
-    alt: "Kiến trúc module hóa trên DingDong LMS",
-    tag: { VIE: "LMS Architecture", ENG: "LMS Architecture" },
+    image: "/images/illus-ai-architecture.jpg",
+    alt: "Minh họa kiến trúc AI Agent, RAG và Guardrails",
+    tag: { VIE: "Agent & RAG", ENG: "Agent & RAG" },
     caption: {
-      VIE: "Bản đồ năng lực và báo cáo tiến độ đồng bộ tức thì tới phụ huynh",
-      ENG: "Modular competency tracking and real-time parent milestone updates",
+      VIE: "Xây dựng ứng dụng AI có dữ liệu thật, RAG trích dẫn nguồn và Guardrails an toàn",
+      ENG: "Production AI apps with database, grounded RAG citations, and Guardrails",
     },
   },
   {
@@ -474,43 +493,43 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
     id: "zero-to-one",
     tabLabel: "Vibecode Zero-to-One",
     tabMeta: "08 Tuần • 16 Buổi",
-    levelBadge: "Tiêu chuẩn THPT • Không cần nền tảng code",
+    levelBadge: "THCS, THPT & Sinh viên • Không cần biết code trước",
     title: "Lộ trình Làm chủ AI & Vibecoding Nền tảng",
-    duration: "08 Tuần • 16 Buổi (12 buổi thực hành dự án)",
+    duration: "08 Tuần • 16 Buổi thực chiến",
     description:
-      "Thiết kế chuyên biệt cho học sinh lớp 10–12 muốn chuyển từ người dùng AI thụ động thành người kiến tạo sản phẩm web và trợ lý thông minh chạy thực tế trên internet.",
+      "Dành cho học sinh THCS, THPT và sinh viên đại học muốn tự xây dựng web app và sản phẩm AI chạy thật.",
     modules: [
       {
         code: "01",
-        title: "Tư duy Hệ thống & Đặc tả Sản phẩm",
+        title: "Vibe UI, Logic & AI API",
         detail:
-          "Phân rã bài toán học đường, vẽ luồng trải nghiệm người dùng và viết đặc tả kỹ thuật chuẩn cho AI.",
+          "Làm chủ prompt dựng giao diện, Git Checkpoint, viết luật PRD.md/.cursorrules và kết nối API chuẩn JSON.",
       },
       {
         code: "02",
-        title: "Giao diện Hiện đại với Vibecoding",
+        title: "Full-stack, RAG & Guardrails",
         detail:
-          "Xây dựng giao diện đáp ứng đa thiết bị bằng Tailwind CSS và điều phối trợ lý lập trình Cursor / Gemini.",
+          "Thử nghiệm 3 bản mẫu A/B/C, dựng Backend Supabase RLS, trợ lý RAG đọc tài liệu và rào chắn chống bẻ khóa.",
       },
       {
         code: "03",
-        title: "Tích hợp Trí tuệ Nhân tạo & Dữ liệu",
+        title: "Agent, Streaming, Evals & FinOps",
         detail:
-          "Kết nối Gemini API, thiết kế system prompt chống ảo giác và lưu trữ dữ liệu người dùng với Supabase.",
+          "Xây AI Agent Tool Calling, UX Streaming/Trace, viết code tự chấm điểm (Eval) và tối ưu chi phí token.",
       },
       {
         code: "04",
-        title: "Triển khai Production & Demo Day",
+        title: "Production, v2.0 & Demo Day",
         detail:
-          "Quản lý mã nguồn GitHub, phát hành tên miền trên Vercel và thuyết trình dự án bằng tiếng Việt/Anh.",
+          "Thiết kế Onboarding & Admin Dashboard, thử nghiệm người dùng thật, nâng cấp v2.0 và thuyết trình Live.",
       },
     ],
-    tools: ["Gemini", "Cursor AI", "Next.js", "Tailwind CSS", "GitHub", "Vercel", "Supabase"],
+    tools: ["Gemini / OpenRouter", "Cursor AI", "PRD.md & .cursorrules", "Next.js", "Supabase & RLS", "RAG & Evals", "GitHub & Vercel"],
     outcomes: [
-      "Sở hữu tối thiểu 03+ sản phẩm web & AI hoạt động ổn định kèm đường dẫn truy cập công khai.",
-      "Thành thạo quy trình đặc tả bài toán, đọc hiểu cấu trúc code và sửa lỗi hệ thống cùng AI.",
-      "Xây dựng Portfolio cá nhân chuẩn chỉnh phục vụ xét tuyển đại học, học bổng hoặc câu lạc bộ.",
-      "Tự tin thuyết trình sản phẩm trước hội đồng chuyên môn trong ngày tốt nghiệp Demo Day.",
+      "Sở hữu 04 sản phẩm nền tảng (Portfolio, Pomodoro, Game Từ vựng, Máy tạo Flashcard & Quiz) và 01 sản phẩm AI Full-stack v2.0 chạy Live.",
+      "Thành thạo quy trình Spec-First (PRD.md, .cursorrules), Git Checkpoint, kết nối Supabase RLS, RAG và bảo vệ app với Guardrails.",
+      "Biết xây dựng AI Agent Tool Calling, Streaming UX, chạy Eval tự động 25 tình huống và tối ưu FinOps giảm ≥ 30% chi phí token.",
+      "Hoàn thành Video Demo 60 giây, bài thuyết trình 5 phút và trả lời Hỏi đáp trực tiếp tại DingDongTech Vibe Demo Day.",
     ],
   },
   {
@@ -560,7 +579,7 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
       "Hoàn thiện 01 sản phẩm Full-Stack AI có đăng nhập, cơ sở dữ liệu thật và khả năng mở rộng.",
       "Nắm vững nguyên lý RAG, Tool-Calling và kiểm soát chất lượng đầu ra của mô hình ngôn ngữ lớn.",
       "Có lịch sử đóng góp mã nguồn bài bản trên GitHub dưới sự đánh giá trực tiếp từ kỹ sư phần mềm.",
-      "Đủ năng lực đảm nhận vai trò Tech Lead trong các dự án học đường hoặc hackathon cấp THPT.",
+      "Đủ năng lực đảm nhận vai trò Tech Lead trong các dự án học đường, CLB đại học hoặc hackathon.",
     ],
   },
   {
@@ -619,14 +638,14 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
 export const LAB_PRESETS: LabPreset[] = [
   {
     id: "exam-prep",
-    label: "App Ôn Thi THPT AI",
+    label: "App Ôn Thi & Luyện Đề AI",
     promptIdea:
-      "App Ôn Thi THPT AI cá nhân hóa lộ trình theo từng chuyên đề Toán - Lý - Anh",
-    slug: "app_on_thi_thpt_ai",
+      "App Ôn Thi & Luyện Đề AI cá nhân hóa lộ trình theo từng chuyên đề học tập",
+    slug: "app_on_thi_ai",
     specCommand:
-      'vibecode init --target="THPT National Exam AI" --mode="adaptive-quiz" --guardrail="strict-syllabus"',
+      'vibecode init --target="Adaptive Exam AI" --mode="adaptive-quiz" --guardrail="strict-syllabus"',
     architectureSummary:
-      "Ứng dụng web ôn tập thông minh phân tích điểm yếu theo từng ma trận đề thi THPT, sinh câu hỏi tương tự kèm lời giải từng bước và theo dõi độ thành thạo theo thời gian thực.",
+      "Ứng dụng web ôn tập thông minh phân tích điểm yếu theo từng ma trận đề thi, sinh câu hỏi tương tự kèm lời giải từng bước và theo dõi độ thành thạo theo thời gian thực.",
     stack: [
       "Next.js 15",
       "Gemini 2.5 Flash",
@@ -693,7 +712,7 @@ export const LAB_PRESETS: LabPreset[] = [
     id: "ai-tutor",
     label: "Gia Sư Giải Toán / Anh",
     promptIdea:
-      "Gia Sư Giải Toán / Anh theo phương pháp gợi mở từng bước Socratic cho học sinh cấp 3",
+      "Gia Sư Giải Toán / Anh theo phương pháp gợi mở từng bước Socratic cho học sinh, sinh viên",
     slug: "gia_su_giai_toan_anh",
     specCommand:
       'vibecode init --target="Socratic AI Tutor" --subjects="math,english" --pedagogy="step-by-step"',
@@ -800,13 +819,13 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     image: "/images/hero-vibecode.webp",
     imageAlt: "Môi trường phát triển dự án AI hiện đại",
     title:
-      "Các đại học hàng đầu thế giới đồng loạt đánh giá cao hồ sơ dự án AI thực tế của học sinh THPT",
+      "Các đại học hàng đầu thế giới đồng loạt đánh giá cao hồ sơ dự án AI thực tế của học sinh, sinh viên",
     excerpt:
       "Báo cáo tuyển sinh STEM quốc tế cho thấy sản phẩm vận hành thật kèm số liệu người dùng giúp ứng viên nổi bật hơn hẳn các chứng chỉ lý thuyết đơn thuần.",
     paragraphs: [
       "Hội đồng tuyển sinh các ngành Khoa học Máy tính, Dữ liệu và Kỹ thuật ngày càng chú trọng vào câu hỏi: Ứng viên đã tự tay xây dựng giải pháp gì cho vấn đề quanh mình?",
       "Một ứng dụng web giải quyết bài toán học tập địa phương, công cụ hỗ trợ sức khỏe học đường hoặc trợ lý ôn thi có người dùng thật mang lại minh chứng rõ nét về năng lực tự học và sáng tạo.",
-      "Xu hướng này lý giải vì sao nhiều học sinh lớp 10–11 chủ động xây dựng Portfolio dự án công nghệ từ sớm thay vì chờ đến năm cuối cấp.",
+      "Xu hướng này lý giải vì sao nhiều học sinh THCS, THPT và sinh viên đại học chủ động xây dựng Portfolio dự án công nghệ từ sớm.",
     ],
     takeaways: [
       "Minh chứng sản phẩm thật (Live URL + Case Study) có trọng lượng cao trong xét tuyển.",
@@ -848,20 +867,20 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     readTime: "5 phút đọc",
     author: "Ban Chuyên môn DingDongTech",
     image: "/images/students-collab.webp",
-    imageAlt: "Học sinh THPT thực hành Vibecoding tại DingDongTech",
+    imageAlt: "Học viên thực hành Vibecoding tại DingDongTech",
     title:
-      "Vì sao học sinh THPT nên học Vibecoding thay vì chỉ học thuộc cú pháp code?",
+      "Vì sao học sinh, sinh viên nên học Vibecoding thay vì chỉ học thuộc cú pháp code?",
     excerpt:
-      "Tại DingDongTech, học sinh lớp 10–12 được dẫn dắt từ tư duy phân tích bài toán đến làm chủ công cụ AI và phát hành tối thiểu 03+ sản phẩm thực tế sau 08 tuần.",
+      "Tại DingDongTech, học viên THCS, THPT & đại học được dẫn dắt từ tư duy phân tích bài toán đến làm chủ AI và phát hành sản phẩm thực tế sau 16 buổi.",
     paragraphs: [
-      "Trước đây, một học sinh lớp 10 muốn tự tay làm một ứng dụng web hoàn chỉnh thường mất từ 6 đến 12 tháng chỉ để làm quen với biến, vòng lặp và cấu hình môi trường. Phần lớn các em bỏ cuộc trước khi nhìn thấy sản phẩm đầu tiên chạy được.",
-      "Vibecoding thay đổi hoàn toàn trình tự đó. Thay vì học thuộc lòng cú pháp rời rạc, học sinh học cách mô tả chính xác bài toán, chia nhỏ hệ thống thành từng module rõ ràng, ra lệnh cho AI triển khai và trực tiếp kiểm thử hành vi trên trình duyệt.",
+      "Trước đây, một người mới bắt đầu muốn tự tay làm một ứng dụng web hoàn chỉnh thường mất từ 6 đến 12 tháng chỉ để làm quen với biến, vòng lặp và cấu hình môi trường. Phần lớn bỏ cuộc trước khi nhìn thấy sản phẩm đầu tiên chạy được.",
+      "Vibecoding thay đổi hoàn toàn trình tự đó. Thay vì học thuộc lòng cú pháp rời rạc, học viên học cách mô tả chính xác bài toán, chia nhỏ hệ thống thành từng module rõ ràng, ra lệnh cho AI triển khai và trực tiếp kiểm thử hành vi trên trình duyệt.",
       "Tại DingDongTech, kỹ thuật luôn đi đôi với nền tảng hiểu biết cốt lõi: học viên không sao chép mù quáng mà được cố vấn hướng dẫn đọc cấu trúc dữ liệu, phát hiện lỗi logic và bảo đảm an toàn thông tin cho từng dòng code AI tạo ra.",
     ],
     takeaways: [
       "Rút ngắn thời gian từ ý tưởng đến sản phẩm chạy thật từ nhiều tháng xuống còn 08 tuần.",
       "Phát triển đồng thời tư duy thiết kế sản phẩm, kỹ năng đặt vấn đề và kiểm định đầu ra AI.",
-      "Học sinh tập trung vào giá trị thực tiễn cho học tập và cộng đồng thay vì bài tập lý thuyết khô khan.",
+      "Học viên tập trung vào giá trị thực tiễn cho học tập và cộng đồng thay vì bài tập lý thuyết khô khan.",
     ],
   },
   {
@@ -878,13 +897,13 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     excerpt:
       "Bên cạnh đào tạo Vibecoding và DingDongSpeak, hệ sinh thái mới hỗ trợ toàn diện từ học ngoại ngữ, ghi chú thông minh, quà tặng số đến chăm sóc sức khỏe học đường.",
     paragraphs: [
-      "Nhằm đồng hành trọn vẹn cùng hành trình phát triển của học sinh THPT Việt Nam, DingDongTech chính thức mở rộng bản đồ sản phẩm kết nối xung quanh một tài khoản học tập thống nhất.",
-      "Nhóm sản phẩm ngoại ngữ gồm DingDong Speak, Bee IELTS và DingDong HSK giúp học sinh làm chủ tiếng Anh và tiếng Trung cho mục tiêu học bổng, xét tuyển đại học và thuyết trình công nghệ.",
+      "Nhằm đồng hành trọn vẹn cùng hành trình phát triển của học sinh THCS, THPT và sinh viên Việt Nam, DingDongTech chính thức mở rộng bản đồ sản phẩm kết nối xung quanh một tài khoản học tập thống nhất.",
+      "Nhóm sản phẩm ngoại ngữ gồm DingDong Speak, Bee IELTS và DingDong HSK giúp học viên làm chủ tiếng Anh và tiếng Trung cho mục tiêu học bổng, xét tuyển đại học và thuyết trình công nghệ.",
       "Cùng lúc đó, DingDong Note tối ưu hóa việc ghi chép và ôn tập trên lớp, DingDong Healthcare quan tâm nhịp nghỉ ngơi mùa thi và DingDong Gift tiếp thêm động lực học tập qua phần thưởng số minh bạch.",
     ],
     takeaways: [
-      "8+ nền tảng kết nối xoay quanh nhu cầu học tập và phát triển toàn diện của học sinh THPT.",
-      "Tất cả tiến độ học liệu đều đồng bộ với DingDong LMS Portal dành cho phụ huynh.",
+      "8+ nền tảng kết nối xoay quanh nhu cầu học tập và phát triển toàn diện của người học.",
+      "Tất cả tiến độ học liệu đều đồng bộ với DingDong LMS Portal.",
       "Tiếp tục nâng cấp trải nghiệm AI tiếng Việt chuẩn xác và thân thiện.",
     ],
   },
@@ -896,20 +915,20 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     readTime: "4 phút đọc",
     author: "Đội ngũ Mentor KHKT DingDongTech",
     image: "/images/student-demoday.webp",
-    imageAlt: "Học sinh THPT thuyết trình sản phẩm AI tại Demo Day DingDongTech",
+    imageAlt: "Học viên thuyết trình sản phẩm AI tại Demo Day DingDongTech",
     title:
-      "Demo Day Khóa Vibecoding THPT: Học sinh lớp 10–12 ra mắt các sản phẩm AI phục vụ học đường",
+      "Demo Day Khóa Vibecoding: Học viên ra mắt các sản phẩm AI phục vụ học tập & đời sống",
     excerpt:
-      "Từ ứng dụng ôn thi THPT, sổ tay AI đến trợ lý luyện thi ngoại ngữ, các học viên đã tự tin bảo vệ sản phẩm vận hành thực tế trước hội đồng cố vấn và phụ huynh.",
+      "Từ ứng dụng ôn tập, sổ tay AI đến trợ lý luyện thi ngoại ngữ, các học viên đã tự tin bảo vệ sản phẩm vận hành thực tế trước hội đồng cố vấn và phụ huynh.",
     paragraphs: [
-      "Tại buổi Demo Day tổng kết lộ trình 08 tuần tại Hà Nội và Online, toàn bộ học viên lớp 10–12 đã trực tiếp trình diễn các ứng dụng web do chính mình thiết kế, kết nối Gemini API và triển khai tên miền công khai.",
-      "Nhiều dự án giải quyết trực diện bài toán thực tế như app ôn tập chuyên đề Toán – Lý – Anh, web quản lý câu lạc bộ trường THPT và trợ lý phân tích phát âm tiếng Anh.",
-      "Thông qua DingDong LMS và luyện tập phản xạ trên DingDongSpeak, phụ huynh đã chứng kiến sự trưởng thành vượt bậc của con em cả về tư duy công nghệ lẫn bản lĩnh thuyết trình.",
+      "Tại buổi Demo Day tổng kết lộ trình 16 buổi tại Hà Nội và Online, toàn bộ học viên đã trực tiếp trình diễn các ứng dụng web do chính mình thiết kế, kết nối AI API và triển khai tên miền công khai.",
+      "Nhiều dự án giải quyết trực diện bài toán thực tế như app ôn tập chuyên đề, web quản lý câu lạc bộ trường học và trợ lý phân tích phát âm tiếng Anh.",
+      "Thông qua DingDong LMS và luyện tập phản xạ trên DingDongSpeak, hội đồng và phụ huynh đã chứng kiến sự trưởng thành vượt bậc của học viên cả về tư duy công nghệ lẫn bản lĩnh thuyết trình.",
     ],
     takeaways: [
-      "100% học viên hoàn thành ít nhất 03+ dự án web & AI có đường dẫn truy cập thật.",
-      "Phụ huynh theo dõi minh bạch từng cột mốc tiến bộ hàng tuần.",
-      "Nhiều dự án tiếp tục được cố vấn 1-1 phát triển cho sân chơi KHKT cấp thành phố và quốc gia.",
+      "100% học viên hoàn thành sản phẩm web & AI v2.0 có đường dẫn truy cập thật.",
+      "Theo dõi minh bạch từng cột mốc tiến bộ qua 16 buổi học.",
+      "Nhiều dự án tiếp tục được cố vấn 1-1 phát triển cho sân chơi KHKT, hackathon và startup sinh viên.",
     ],
   },
 ];
@@ -918,22 +937,22 @@ export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
     question:
-      "Học sinh chưa từng học lập trình có theo kịp chương trình Vibecoding THPT không?",
+      "Chưa từng học lập trình có theo kịp chương trình Vibecoding không?",
     answer:
-      "Hoàn toàn theo kịp. Chương trình Vibecode Zero-to-One được thiết kế cho học sinh lớp 10–12 chưa có nền tảng code. Các em bắt đầu từ tư duy phân tích sản phẩm, học cách giao tiếp có cấu trúc với công cụ AI để tạo giao diện và tính năng, đồng thời luôn có cố vấn theo sát sửa lỗi trực tiếp tại lớp.",
+      "Hoàn toàn theo kịp. Chương trình Vibecode Zero-to-One được thiết kế phù hợp cho học sinh THCS, THPT và sinh viên đại học chưa có nền tảng code. Học viên bắt đầu từ tư duy sản phẩm, giao tiếp có cấu trúc với AI và được cố vấn sửa lỗi trực tiếp.",
   },
   {
     id: "faq-2",
-    question: "Sau 08 tuần học, học viên sẽ sở hữu những sản phẩm cụ thể nào?",
+    question: "Sau 16 buổi học, học viên sẽ sở hữu những sản phẩm cụ thể nào?",
     answer:
-      "Học viên hoàn thiện tối thiểu 03+ dự án triển khai thực tế có đường dẫn web công khai (live URL) và mã nguồn trên GitHub, bao gồm: trang web/portfolio tương tác, ứng dụng tích hợp trợ lý AI và một dự án tự chọn phục vụ học tập hoặc cuộc thi KHKT để thuyết trình tại Demo Day.",
+      "Học viên hoàn thành 4 sản phẩm nền tảng ở Giai đoạn 1 (Portfolio, Pomodoro, Game Từ vựng, Máy tạo Flashcard & Quiz) và 1 sản phẩm AI Full-stack v2.0 của riêng mình chạy Live tại Demo Day.",
   },
   {
     id: "faq-3",
     question:
-      "Lớp học tổ chức trực tiếp tại Hà Nội hay có học Online cho học sinh tỉnh khác?",
+      "Lớp học tổ chức ở những địa điểm nào tại Hà Nội và có học Online không?",
     answer:
-      "DingDongTech vận hành song song cả hai hình thức: lớp học trực tiếp tại phòng Studio Lab ở Hà Nội và lớp học Online tương tác trực tiếp qua hệ thống phòng lab ảo kết nối cùng DingDong LMS. Sĩ số được giới hạn chặt chẽ để đảm bảo chất lượng kèm cặp.",
+      "DingDongTech có 2 cơ sở trực tiếp tại Hà Nội: Cơ sở 1 tại Số 10, Ngõ 10 Nguyễn Văn Huyên, P. Nghĩa Đô, Q. Cầu Giấy và Cơ sở 2 tại Ngõ 68 Ngụy Như Kon Tum, P. Nhân Chính, Q. Thanh Xuân; đồng thời hỗ trợ lớp Online tương tác trực tiếp toàn quốc.",
   },
   {
     id: "faq-4",
@@ -947,125 +966,582 @@ export const FAQS: FaqItem[] = [
 export const WEEKLY_SYLLABUS: SyllabusWeek[] = [
   {
     week: "Tuần 01",
-    phase: "Nền tảng Tư duy",
-    title: "Tư duy Hệ thống & Phân rã Bài toán Học đường",
-    sessions: "Buổi 01 – 02",
-    deliverable: "Bản vẽ luồng sản phẩm & PRD đầu tiên",
+    phase: "Giai đoạn 1 • Nền tảng UI & Logic",
+    title: "Nhập môn Vibe Coding, State & Checkpoint",
+    sessions: "Buổi 1 – 2",
+    deliverable: "Trang Portfolio công khai & App Pomodoro LocalStorage",
     topics: [
-      "Hiểu đúng bản chất Vibecoding và vai trò kiến trúc sư sản phẩm",
-      "Cách chia nhỏ một ứng dụng lớn thành các khối giao diện – dữ liệu – AI",
-      "Thiết lập môi trường làm việc chuẩn kỹ sư với Cursor AI & GitHub",
+      "Buổi 1: Chia nhỏ prompt dựng UI, hiệu ứng động, Dark/Light mode, responsive & xuất bản link công khai",
+      "Buổi 2: Dùng Git/Checkpoint quay xe an toàn, xây logic Pomodoro + LocalStorage và đọc lỗi Console tự Debug",
     ],
   },
   {
     week: "Tuần 02",
-    phase: "Thiết kế Giao diện",
-    title: "Hệ thống Thiết kế Editorial & Giao diện Đáp ứng",
-    sessions: "Buổi 03 – 04",
-    deliverable: "Giao diện Landing Page tương tác đa thiết bị",
+    phase: "Giai đoạn 1 • Spec & AI API",
+    title: "Spec-First Vibe & Dữ liệu chuẩn JSON",
+    sessions: "Buổi 3 – 4",
+    deliverable: "Game học từ vựng (PRD.md) & Máy tạo Flashcard/Quiz AI",
     topics: [
-      "Xây dựng bảng màu, lưới 12 cột và khoảng thở typography với Tailwind CSS",
-      "Kỹ thuật mô tả bố cục chính xác để AI sinh UI sạch không lỗi responsive",
-      "Tối ưu trải nghiệm người dùng trên cả điện thoại và laptop",
+      "Buổi 3: Viết file luật PRD.md và .cursorrules để AI code nhất quán, dựng Game/App từ vựng có âm thanh & bảng điểm",
+      "Buổi 4: Kết nối Gemini/OpenRouter API, giấu API Key trong .env và ép trả JSON chuẩn cho Flashcard & Quiz",
     ],
   },
   {
     week: "Tuần 03",
-    phase: "Sản phẩm 01",
-    title: "Hoàn thiện & Xuất bản Web Portfolio Cá Nhân",
-    sessions: "Buổi 05 – 06",
-    deliverable: "Dự án 01 Live URL trên Vercel",
+    phase: "Giai đoạn 2 • Sản phẩm lõi",
+    title: "Săn nỗi đau thật, 3 bản mẫu & Backend Supabase",
+    sessions: "Buổi 5 – 6",
+    deliverable: "3 Micro-Prototype (A/B/C) & Khung App Đăng nhập/Database",
     topics: [
-      "Cấu trúc hóa hồ sơ năng lực, dự án STEM và thành tích học thuật",
-      "Đẩy mã nguồn lên GitHub và triển khai tên miền công khai qua Vercel",
-      "Kiểm tra tốc độ tải trang, SEO metadata và sửa lỗi trình duyệt",
+      "Buổi 5: Phỏng vấn hành vi quá khứ, chốt 1 nỗi đau thật và vibe 3 bản mẫu A/B/C (Standard / ++ / Wild)",
+      "Buổi 6: Thiết kế bảng dữ liệu Supabase, tích hợp Đăng nhập/Đăng ký và bật phân quyền RLS chống lộ dữ liệu",
     ],
   },
   {
     week: "Tuần 04",
-    phase: "Tích hợp AI",
-    title: "Kết nối Gemini API & Thiết kế Prompt Chống Ảo Giác",
-    sessions: "Buổi 07 – 08",
-    deliverable: "Trợ lý AI chuyên biệt theo môn học",
+    phase: "Giai đoạn 2 • RAG & Guardrails",
+    title: "Đọc tài liệu riêng (RAG) & Chống bẻ khóa",
+    sessions: "Buổi 7 – 8",
+    deliverable: "Bản MVP hoàn chỉnh + Bảng Log 15 đòn thử Red-team",
     topics: [
-      "Hiểu cơ chế API, biến môi trường bảo mật và xử lý dữ liệu JSON",
-      "Viết System Prompt kiểm soát vai trò, ngữ cảnh và định dạng câu trả lời",
-      "Xử lý trạng thái loading, lỗi mạng và trải nghiệm hội thoại mượt mà",
+      "Buổi 7: Tải file PDF/ghi chú, cắt nhỏ tài liệu, tìm kiếm ngữ nghĩa (RAG) và trả lời kèm trích dẫn nguồn",
+      "Buổi 8: Dựng 2 lớp rào chắn Input/Output, chống lộ System Prompt và thử nghiệm 15 đòn bẻ khóa (Red-team)",
     ],
   },
   {
     week: "Tuần 05",
-    phase: "Sản phẩm 02",
-    title: "Lưu trữ Dữ liệu Supabase & Ứng dụng Học tập AI",
-    sessions: "Buổi 09 – 10",
-    deliverable: "Dự án 02 Live — App AI có lưu lịch sử",
+    phase: "Giai đoạn 3 • Agent & UX",
+    title: "AI Agent Tool Calling & Streaming UX",
+    sessions: "Buổi 9 – 10",
+    deliverable: "01 tính năng AI Agent hành động thật & Hệ thống Trace",
     topics: [
-      "Thiết kế bảng dữ liệu cơ bản trên Supabase PostgreSQL",
-      "Kết nối tính năng lưu ghi chú, câu hỏi ôn tập hoặc bài làm của người dùng",
-      "Chạy kiểm thử chéo giữa các nhóm bạn trong phòng Lab",
+      "Buổi 9: Khai báo hàm công cụ (Tool) và kết nối Tool Calling để AI Agent tự thực hiện hành động & ghi Database",
+      "Buổi 10: Tích hợp chữ chạy mượt (Streaming), luồng AI nháp → Người sửa → Lưu, Thumbs-up/down & lưu Trace",
     ],
   },
   {
     week: "Tuần 06",
-    phase: "Sản phẩm 03",
-    title: "Khởi tạo Dự án Mũi nhọn (KHKT / Ý tưởng Riêng)",
+    phase: "Giai đoạn 3 • Evals & FinOps",
+    title: "Viết code tự chấm điểm AI & Tối ưu chi phí API",
     sessions: "Buổi 11 – 12",
-    deliverable: "Bản MVP sản phẩm tự chọn của học viên",
+    deliverable: "Công cụ Eval (25 tình huống) & Rate Limiter giảm ≥ 30% token",
     topics: [
-      "Mentor 1-1 phản biện tính thực tiễn và điểm khác biệt của đề tài",
-      "Xây dựng các tính năng lõi và thu thập phản hồi từ người dùng thử",
-      "Quản lý tiến độ sprint trên DingDong LMS Portal",
+      "Buổi 11: Tạo bộ 25 tình huống test khó, viết script Eval kết hợp Code + LLM Judge xuất báo cáo Tỷ lệ Đạt (%)",
+      "Buổi 12: Ghi log Cost/Job, tối ưu prompt giảm ≥ 30% token và cài bộ đếm Rate Limit/Credit chống spam",
     ],
   },
   {
     week: "Tuần 07",
-    phase: "Kiểm thử & Nâng cấp",
-    title: "Tối ưu Trải nghiệm, Bảo mật & Đóng gói Case Study",
+    phase: "Giai đoạn 4 • Polish & Thực nghiệm",
+    title: "Onboarding, Admin Dashboard & Người dùng thật",
     sessions: "Buổi 13 – 14",
-    deliverable: "03+ Sản phẩm hoàn chỉnh & Tài liệu kỹ thuật",
+    deliverable: "Link Production ổn định & Danh sách 10 lỗi từ người dùng thật",
     topics: [
-      "Rà soát lỗ hổng bảo mật khóa API, edge case nhập liệu và giao diện",
-      "Viết README chuẩn kỹ thuật và quay video demo sản phẩm 90 giây",
-      "Tổng hợp toàn bộ 03+ dự án vào Portfolio xét tuyển / học bổng",
+      "Buổi 13: Thiết kế Onboarding 3 bước, cơ chế streak giữ chân và Admin Dashboard theo dõi 5–6 chỉ số báo sớm",
+      "Buổi 14: Kiểm tra bảo mật/mobile, deploy Production, mời ≥ 10 người dùng thật trải nghiệm và đọc log hành vi",
     ],
   },
   {
     week: "Tuần 08",
-    phase: "Demo Day",
-    title: "Luyện Thuyết trình Song ngữ & Tốt nghiệp Demo Day",
+    phase: "Giai đoạn 4 • v2.0 & Demo Day",
+    title: "Refactor v2.0 & DingDongTech Vibe Demo Day",
     sessions: "Buổi 15 – 16",
-    deliverable: "Thuyết trình trước Hội đồng & Phụ huynh",
+    deliverable: "Sản phẩm v2.0 Live + Video Demo 60s + Thuyết trình 5 phút",
     topics: [
-      "Luyện phát âm thuật ngữ công nghệ & trả lời phản biện trên DingDong Speak",
-      "Trình diễn sản phẩm vận hành thực tế tại sân khấu Demo Day",
-      "Nhận chứng nhận hoàn thành lộ trình và báo cáo đánh giá năng lực",
+      "Buổi 15: Biến 10 lỗi thực tế thành test mới, refactor sửa triệt để, chạy lại Eval (v1.0 vs v2.0) & quay Video Demo 60s",
+      "Buổi 16: Mở đầu 'Kết luận trước' 30 giây, demo Live trên màn hình lớn, thuyết trình 5 phút & Hỏi đáp 5 phút",
     ],
+  },
+];
+
+export const COURSE_PHASES: CurriculumPhase[] = [
+  {
+    id: "phase-1",
+    phaseLabel: "Giai đoạn 1",
+    sessionRange: "Buổi 1 – 4",
+    title: "Nền tảng Vibe Coding, Logic, Spec-First & AI API",
+    goal: "Làm chủ quy trình Vibe Coding từ con số 0 qua 4 sản phẩm thực hành: dựng UI siêu tốc, quản lý State & Checkpoint, viết luật cho AI (PRD.md, .cursorrules) và kết nối AI API chuẩn JSON.",
+  },
+  {
+    id: "phase-2",
+    phaseLabel: "Giai đoạn 2",
+    sessionRange: "Buổi 5 – 8",
+    title: 'Vibe Full-stack & Xây Sản Phẩm Lõi Không Phải "Vỏ Mỏng"',
+    goal: "Chốt 1 dự án thật của riêng học sinh để làm xuyên suốt đến cuối khóa; kết nối Database thật, tài liệu riêng (RAG) và hàng rào an toàn (Guardrails).",
+  },
+  {
+    id: "phase-3",
+    phaseLabel: "Giai đoạn 3",
+    sessionRange: "Buổi 9 – 12",
+    title: "Vibe Nâng Cao — Agent, Evals & Tối Ưu Tốc Độ/Chi Phí",
+    goal: 'Nâng cấp phần mềm từ "chạy được" lên "chạy mượt, thông minh, đo được chất lượng và không cháy ví API".',
+  },
+  {
+    id: "phase-4",
+    phaseLabel: "Giai đoạn 4",
+    sessionRange: "Buổi 13 – 16",
+    title: "Polish Giao Diện, Người Dùng Thật & Demo Day",
+    goal: "Đưa sản phẩm ra công chúng, sửa lỗi dựa trên dữ liệu người dùng thật và trình bày ấn tượng như một Founder trẻ.",
+  },
+];
+
+export const COURSE_SESSIONS: CurriculumSession[] = [
+  {
+    sessionNumber: 1,
+    code: "Buổi 1",
+    phaseId: "phase-1",
+    weekLabel: "Tuần 01",
+    title: "Nhập môn Vibe Coding & UI siêu tốc",
+    theory:
+      "Học cách biến ý tưởng hoặc ảnh chụp mẫu thành giao diện web đẹp bằng cách chia nhỏ prompt theo từng phần giao diện và xuất bản lên đường dẫn thật.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Chuyển ý tưởng/ảnh chụp mẫu thành khung giao diện web.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Chia nhỏ prompt để tinh chỉnh từng phần giao diện (hiệu ứng động, đổi Dark/Light mode, tương thích điện thoại).",
+      },
+      {
+        label: "Node 3",
+        detail: "Đẩy trang web lên link công khai.",
+      },
+    ],
+    deliverable:
+      "Trang Portfolio cá nhân có hiệu ứng động, đổi Dark/Light mode, tương thích điện thoại và chạy trên link công khai.",
+  },
+  {
+    sessionNumber: 2,
+    code: "Buổi 2",
+    phaseId: "phase-1",
+    weekLabel: "Tuần 01",
+    title: "Vibe Logic, State & Checkpoint",
+    theory:
+      'Nắm cách dùng Git/Checkpoint để "quay xe" ngay khi AI sửa hỏng, kết hợp đọc lỗi Console và chụp ảnh màn hình để AI tự Debug.',
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Tạo Checkpoint/Git trước khi yêu cầu AI sửa code để sẵn sàng khôi phục khi lỗi.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Xây dựng logic thêm/sửa/lọc việc, bấm giờ và lưu LocalStorage không mất dữ liệu khi F5.",
+      },
+      {
+        label: "Node 3",
+        detail: "Đọc lỗi Console và chụp ảnh màn hình gửi AI tự Debug.",
+      },
+    ],
+    deliverable:
+      "App Pomodoro & Quản lý bài tập (thêm/sửa/lọc việc, bấm giờ, lưu LocalStorage không mất dữ liệu khi F5).",
+  },
+  {
+    sessionNumber: 3,
+    code: "Buổi 3",
+    phaseId: "phase-1",
+    weekLabel: "Tuần 02",
+    title: 'Spec-First Vibe: Viết "Luật" cho AI',
+    theory:
+      "Không vibe ngẫu hứng mà tạo file ngữ cảnh (PRD.md, .cursorrules) để AI luôn code nhất quán, đúng cấu trúc thư mục và không tự ý xóa tính năng cũ.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Viết file ngữ cảnh PRD.md và .cursorrules quy định luật cho AI.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Dựng Game/App từ file PRD.md chuẩn, đảm bảo AI giữ đúng cấu trúc và không xóa tính năng cũ.",
+      },
+      {
+        label: "Node 3",
+        detail: "Hoàn thiện âm thanh, bảng điểm và độ khó tăng dần.",
+      },
+    ],
+    deliverable:
+      "Game/App học từ vựng tương tác được dựng từ 1 file PRD.md chuẩn, có âm thanh, bảng điểm và độ khó tăng dần.",
+  },
+  {
+    sessionNumber: 4,
+    code: "Buổi 4",
+    phaseId: "phase-1",
+    weekLabel: "Tuần 02",
+    title: "Vibe AI API & Dữ liệu chuẩn JSON",
+    theory:
+      "Kết nối Gemini/OpenRouter API, giấu API Key an toàn trong .env và ép AI trả về JSON chuẩn để đổ thẳng vào giao diện thẻ/bảng.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Kết nối Gemini/OpenRouter API và cấu hình giấu API Key vào .env.",
+      },
+      {
+        label: "Node 2",
+        detail: "Viết prompt ép AI trả về dữ liệu định dạng JSON chuẩn.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Đổ dữ liệu JSON vào giao diện thẻ lật ôn bài và chấm điểm trắc nghiệm.",
+      },
+    ],
+    deliverable:
+      "Máy tạo Flashcard & Quiz tự động (dán bài học → AI trả JSON → App tự dựng thẻ lật ôn bài và chấm điểm trắc nghiệm).",
+  },
+  {
+    sessionNumber: 5,
+    code: "Buổi 5",
+    phaseId: "phase-2",
+    weekLabel: "Tuần 03",
+    title: "Săn nỗi đau thật & Vibe 3 bản mẫu (A/B/C)",
+    theory:
+      "Phỏng vấn nhanh hành vi quá khứ để tìm nỗi đau thật; vibe siêu tốc 3 hướng giao diện (Standard / ++ / Wild) cho đúng 1 tính năng lõi để người dùng chọn thử.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Phỏng vấn nhanh hành vi quá khứ của người dùng để chốt 1 nỗi đau thật và 1 tính năng lõi.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Vibe 3 bản mẫu giao diện A/B/C (Standard / ++ / Wild) chạy được cho tính năng lõi đó.",
+      },
+      {
+        label: "Node 3",
+        detail: "Cho người dùng thử nghiệm và ghi chép hành vi chọn thật.",
+      },
+    ],
+    deliverable:
+      "Hồ sơ ý tưởng + 3 Micro-Prototype chạy được (A/B/C) và ghi chép hành vi chọn thật của người dùng thử.",
+  },
+  {
+    sessionNumber: 6,
+    code: "Buổi 6",
+    phaseId: "phase-2",
+    weekLabel: "Tuần 03",
+    title: "Vibe Backend: Đăng nhập & Database thật",
+    theory:
+      "Dùng AI thiết kế bảng dữ liệu trên Supabase, nối tính năng Đăng nhập/Đăng ký và bật phân quyền cơ bản (RLS) để không lộ dữ liệu người khác.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Dùng AI thiết kế bảng dữ liệu trên Supabase.",
+      },
+      {
+        label: "Node 2",
+        detail: "Tích hợp luồng Đăng nhập/Đăng ký và lưu dữ liệu lên đám mây.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Bật phân quyền RLS và kiểm thử đăng nhập trên máy khác để xác nhận giữ nguyên dữ liệu và không lộ dữ liệu người khác.",
+      },
+    ],
+    deliverable:
+      "Khung ứng dụng chính thức có Đăng nhập & Lưu dữ liệu đám mây (mở máy khác đăng nhập vẫn giữ nguyên dữ liệu).",
+  },
+  {
+    sessionNumber: 7,
+    code: "Buổi 7",
+    phaseId: "phase-2",
+    weekLabel: "Tuần 04",
+    title: "Vibe RAG: Dạy AI đọc tài liệu riêng",
+    theory:
+      "Dựng luồng tải file PDF/ghi chú lên app, cắt nhỏ tài liệu và tìm kiếm ngữ nghĩa để AI trả lời bám sát nguồn thay vì tự bịa.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Dựng luồng tải file PDF/ghi chú lên ứng dụng.",
+      },
+      {
+        label: "Node 2",
+        detail: "Xử lý cắt nhỏ tài liệu và tìm kiếm ngữ nghĩa (RAG).",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Kết nối AI trả lời bám sát nội dung đã tìm và hiển thị kèm trích dẫn đoạn nguồn.",
+      },
+    ],
+    deliverable:
+      "Tính năng Trợ lý đọc tài liệu riêng tích hợp vào sản phẩm, mọi câu trả lời đều kèm trích dẫn đoạn nguồn.",
+  },
+  {
+    sessionNumber: 8,
+    code: "Buổi 8",
+    phaseId: "phase-2",
+    weekLabel: "Tuần 04",
+    title: "Vibe Guardrails & Chống bẻ khóa",
+    theory:
+      "Dựng 2 lớp rào chắn Input/Output trong code để chặn câu hỏi độc hại, chặn lộ System Prompt và xử lý mượt khi AI gặp lỗi mạng hoặc không chắc chắn.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Dựng 2 lớp rào chắn Input/Output trong code.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Thiết lập cơ chế chặn câu hỏi độc hại, chặn lộ System Prompt và xử lý mượt khi AI lỗi mạng/không chắc chắn.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Thử nghiệm tấn công với 15 đòn bẻ khóa (Red-team) và ghi log kết quả.",
+      },
+    ],
+    deliverable:
+      "Bản MVP hoàn chỉnh + Bảng Log 15 đòn thử bẻ khóa (Red-team) chứng minh app tự chặn được các tình huống gài bẫy.",
+  },
+  {
+    sessionNumber: 9,
+    code: "Buổi 9",
+    phaseId: "phase-3",
+    weekLabel: "Tuần 05",
+    title: "Vibe AI Agent & Tool Calling",
+    theory:
+      "Nâng cấp từ Chatbot trả lời chữ sang Agent biết tự gọi hàm trong code (tính toán, xuất file, tạo lịch, tương tác thẳng với Database).",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Khai báo các hàm công cụ (Tool) trong code như tính toán, xuất file, tạo lịch hoặc ghi Database.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Kết nối cơ chế Tool Calling để AI tự quyết định gọi hàm khi cần.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Kiểm thử luồng AI Agent thực hiện hành động thật và lưu kết quả vào hệ thống.",
+      },
+    ],
+    deliverable:
+      "01 tính năng AI Agent hành động thật trong sản phẩm (ví dụ: tự động lập thời khóa biểu và lưu thẳng vào lịch người dùng).",
+  },
+  {
+    sessionNumber: 10,
+    code: "Buổi 10",
+    phaseId: "phase-3",
+    weekLabel: "Tuần 05",
+    title: "Vibe UX Người – AI (Streaming & Recovery)",
+    theory:
+      "Thêm hiệu ứng chữ chạy mượt (Streaming), luồng AI nháp → Người sửa → Lưu, nút Thumbs-up/down và cơ chế khôi phục nhanh khi AI trả lời sai.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Tích hợp hiệu ứng chữ chạy mượt (Streaming) cho phản hồi AI.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Xây dựng luồng AI nháp → Người sửa → Lưu, nút Thumbs-up/down và luồng khôi phục nhanh khi AI sai.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Thiết lập hệ thống lưu lịch sử Trace (từng bước AI chạy) vào Database.",
+      },
+    ],
+    deliverable:
+      "Giao diện tương tác mượt chuẩn sản phẩm thương mại kèm hệ thống lưu lịch sử Trace (từng bước AI chạy) vào Database.",
+  },
+  {
+    sessionNumber: 11,
+    code: "Buổi 11",
+    phaseId: "phase-3",
+    weekLabel: "Tuần 06",
+    title: "Vibe Evals: Viết code tự chấm điểm AI",
+    theory:
+      "Tạo bộ 25 tình huống test khó (mơ hồ, đa ý, bẫy); dùng AI viết script chấm điểm tự động kết hợp quy tắc cứng (Code) và AI chấm chéo (LLM Judge).",
+    nodes: [
+      {
+        label: "Node 1",
+        detail: "Xây dựng bộ 25 tình huống test khó (mơ hồ, đa ý, bẫy).",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Viết script chấm điểm tự động kết hợp quy tắc cứng (Code) và AI chấm chéo (LLM Judge).",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Chạy kiểm thử và xuất báo cáo Tỷ lệ Đạt (%) để phát hiện lỗi khi sửa prompt hoặc đổi model.",
+      },
+    ],
+    deliverable:
+      "Công cụ chạy Eval tự động + Báo cáo Tỷ lệ Đạt (%) giúp phát hiện ngay lỗi khi sửa prompt hoặc đổi model.",
+  },
+  {
+    sessionNumber: 12,
+    code: "Buổi 12",
+    phaseId: "phase-3",
+    weekLabel: "Tuần 06",
+    title: "Vibe FinOps: Đo tiền API & Chống spam",
+    theory:
+      "Ghi log số token/chi phí mỗi lượt chạy (Cost/Job), tối ưu prompt để giảm tiền API và vibe bộ đếm giới hạn lượt dùng (Rate Limit/Credit) chống spam.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Cài đặt ghi log số token và chi phí cho mỗi lượt chạy (Cost/Job).",
+      },
+      {
+        label: "Node 2",
+        detail: "Tối ưu lại prompt để cắt giảm chi phí token.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Tích hợp bộ đếm giới hạn lượt dùng (Rate Limit/Credit) chống spam và đo tỷ lệ giảm chi phí.",
+      },
+    ],
+    deliverable:
+      "Bộ đếm Credit/Rate Limiter chạy thật trong app + Bảng so sánh giảm ≥ 30% chi phí token sau khi tối ưu.",
+  },
+  {
+    sessionNumber: 13,
+    code: "Buổi 13",
+    phaseId: "phase-4",
+    weekLabel: "Tuần 07",
+    title: "Vibe Onboarding, Retention & Admin Dashboard",
+    theory:
+      "Tối ưu trải nghiệm 3 phút đầu cho người mới, thêm cơ chế giữ chân (lưu tiến độ/streak) và vibe 1 trang Admin nhỏ theo dõi 5–6 chỉ số báo sớm.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Thiết kế luồng Onboarding 3 bước tối ưu 3 phút đầu cho người mới.",
+      },
+      {
+        label: "Node 2",
+        detail: "Thêm cơ chế giữ chân người dùng (lưu tiến độ/streak).",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Vibe trang Admin Dashboard 1 màn hình theo dõi 5–6 chỉ số báo sớm (lượt dùng, tỷ lệ thích/không thích, tốc độ, chi phí).",
+      },
+    ],
+    deliverable:
+      "Luồng Onboarding 3 bước + Trang Admin Dashboard 1 màn hình (lượt dùng, tỷ lệ thích/không thích, tốc độ, chi phí).",
+  },
+  {
+    sessionNumber: 14,
+    code: "Buổi 14",
+    phaseId: "phase-4",
+    weekLabel: "Tuần 07",
+    title: "Deploy Production & Thử nghiệm người thật",
+    theory:
+      "Kiểm tra lỗi bảo mật và hiển thị mobile trước khi mở công khai; phát link mời ít nhất 10 bạn/người dùng thật trải nghiệm và đọc log hành vi.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Rà soát lỗi bảo mật/mobile và triển khai lên môi trường Production.",
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Phát link mời ít nhất 10 người dùng thật trải nghiệm sản phẩm.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Đọc log hành vi và tổng hợp 10 lỗi hoặc điểm vướng thực tế.",
+      },
+    ],
+    deliverable:
+      "Link Production chạy ổn định + Danh sách 10 lỗi/điểm vướng thực tế rút ra từ log người dùng thật.",
+  },
+  {
+    sessionNumber: 15,
+    code: "Buổi 15",
+    phaseId: "phase-4",
+    weekLabel: "Tuần 08",
+    title: "Vibe Refactor & Nâng cấp v2.0",
+    theory:
+      "Biến các lỗi thực tế ở Buổi 14 thành câu test mới, nhờ AI dọn code sạch, sửa triệt để lỗi và chạy lại bộ Eval để chốt bản v2.0.",
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          "Chuyển danh sách lỗi thực tế từ Buổi 14 thành các câu test mới trong bộ Eval.",
+      },
+      {
+        label: "Node 2",
+        detail: "Nhờ AI dọn code sạch và sửa triệt để các lỗi đã phát hiện.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Chạy lại bộ Eval để so sánh điểm chất lượng (v1.0 vs v2.0) và quay Video Demo.",
+      },
+    ],
+    deliverable:
+      "Phần mềm bản v2.0 mượt mà + Bảng so sánh điểm chất lượng (v1.0 vs v2.0) + Video Demo 60 giây.",
+  },
+  {
+    sessionNumber: 16,
+    code: "Buổi 16",
+    phaseId: "phase-4",
+    weekLabel: "Tuần 08",
+    title: "DingDongTech Vibe Demo Day",
+    theory:
+      'Trình bày theo cấu trúc "Kết luận trước" trong 30 giây đầu, demo sản phẩm trực tiếp trên màn hình lớn và chia sẻ bài học kỹ thuật.',
+    nodes: [
+      {
+        label: "Node 1",
+        detail:
+          'Chuẩn bị phần mở đầu theo cấu trúc "Kết luận trước" trong 30 giây đầu.',
+      },
+      {
+        label: "Node 2",
+        detail:
+          "Kiểm tra kịch bản demo sản phẩm chạy Live trên màn hình lớn và tóm tắt bài học kỹ thuật.",
+      },
+      {
+        label: "Node 3",
+        detail:
+          "Trình bày bài thuyết trình 5 phút và trả lời Hỏi đáp 5 phút trước phụ huynh và hội đồng giám khảo.",
+      },
+    ],
+    deliverable:
+      "Sản phẩm AI chạy Live công khai + Bài thuyết trình 5 phút & Hỏi đáp 5 phút trước phụ huynh và hội đồng giám khảo.",
   },
 ];
 
 export const COURSE_FORMATS: CourseFormatCard[] = [
   {
     id: "offline-hanoi",
-    title: "Lớp Trực tiếp tại Studio Lab Hà Nội",
-    badge: "Trải nghiệm Phòng Lab",
+    title: "Lớp Trực tiếp tại 02 Cơ sở Hà Nội",
+    badge: "Cầu Giấy & Thanh Xuân",
     schedule: "Tối thứ 7 hoặc Chủ nhật (2 buổi / tuần)",
     classSize: "Tối đa 08 – 10 học viên / lớp",
     highlights: [
-      "Thực hành trực tiếp cùng Mentor kỹ thuật tại phòng Lab hiện đại",
-      "Làm việc nhóm Sprint 3–4 học sinh, rèn phản xạ thảo luận sản phẩm",
-      "Tham gia Demo Day trực tiếp cùng phụ huynh và khách mời",
+      "Cơ sở 1: Số 10, Ngõ 10 Nguyễn Văn Huyên, P. Nghĩa Đô, Q. Cầu Giấy, Hà Nội",
+      "Cơ sở 2: Ngõ 68 Ngụy Như Kon Tum, P. Nhân Chính, Q. Thanh Xuân, Hà Nội",
+      "Thực hành trực tiếp cùng Mentor & tham gia Demo Day tại Lab",
     ],
   },
   {
     id: "online-live",
     title: "Lớp Online Tương tác Trực tiếp",
-    badge: "Toàn quốc & Du học sinh",
+    badge: "Toàn quốc & Quốc tế",
     schedule: "Linh hoạt tối trong tuần hoặc cuối tuần",
     classSize: "Tối đa 08 học viên / lớp",
     highlights: [
       "Chia sẻ màn hình và sửa lỗi trực tiếp từng bước cùng Mentor",
-      "Mọi bài giảng, mã nguồn và video xem lại được lưu trên DingDong LMS",
-      "Phụ huynh theo dõi báo cáo tiến độ hàng tuần minh bạch",
+      "Bài giảng, mã nguồn và video xem lại lưu trên DingDong LMS",
+      "Theo dõi tiến độ minh bạch qua từng buổi học",
     ],
   },
 ];
@@ -1101,7 +1577,7 @@ export const LEGAL_DOCS: Record<"terms" | "privacy" | "cookies", LegalDocContent
   privacy: {
     badge: "BẢO MẬT DỮ LIỆU",
     title: "Chính sách bảo mật thông tin",
-    subtitle: "Cam kết bảo vệ dữ liệu học sinh THPT và phụ huynh tại DingDongTech.",
+    subtitle: "Cam kết bảo vệ dữ liệu học viên và phụ huynh tại DingDongTech.",
     sections: [
       {
         heading: "1. Thông tin thu thập",

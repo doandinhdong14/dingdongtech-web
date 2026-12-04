@@ -37,7 +37,7 @@ export function RegistrationModal({
 }: RegistrationModalProps) {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [grade, setGrade] = useState("Lớp 10");
+  const [grade, setGrade] = useState("THPT");
   const [goal, setGoal] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -59,7 +59,7 @@ export function RegistrationModal({
     const submittedPhone = phone.trim();
     const submittedGrade = grade;
     const submittedGoal = goal.trim();
-    const selectedProgram = sourceLabel || "Đào tạo AI & Vibecoding THPT";
+    const selectedProgram = sourceLabel || "Đào tạo AI & Vibecoding";
 
     setSubmitting(true);
     try {
@@ -83,7 +83,7 @@ export function RegistrationModal({
 
     setFullName("");
     setPhone("");
-    setGrade("Lớp 10");
+    setGrade("THPT");
     setGoal("");
     onClose();
     onSuccess(submittedName, selectedProgram);
@@ -169,7 +169,7 @@ export function RegistrationModal({
                 htmlFor="regGrade"
                 className="block text-[13px] font-semibold text-[#0B0F19] mb-1.5"
               >
-                Khối lớp hiện tại
+                Đối tượng học viên
               </label>
               <select
                 id="regGrade"
@@ -177,11 +177,10 @@ export function RegistrationModal({
                 onChange={(e) => setGrade(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E6E8EE] text-[14px] text-[#0B0F19] focus:outline-none focus:bg-white focus:border-[#0B0F19]"
               >
-                <option value="Lớp 10">Lớp 10</option>
-                <option value="Lớp 11">Lớp 11</option>
-                <option value="Lớp 12">Lớp 12</option>
-                <option value="THCS">THCS</option>
-                <option value="Sinh viên / Khác">Sinh viên / Khác</option>
+                <option value="THCS">Học sinh THCS</option>
+                <option value="THPT">Học sinh THPT</option>
+                <option value="Sinh viên Đại học">Sinh viên Đại học</option>
+                <option value="Khác">Khác</option>
               </select>
             </div>
           </div>
@@ -405,7 +404,7 @@ export function InfoModal({ state, onClose, onOpenRegister }: InfoModalProps) {
 
             <div className="mt-6 rounded-xl bg-[#070B14] text-white p-5 space-y-4">
               <div className="flex items-center justify-between text-[12px] font-mono text-white/65 border-b border-white/10 pb-3">
-                <span>PORTAL: COHORT_THPT_K12</span>
+                <span>PORTAL: COHORT_VIBECODE_08W</span>
                 <span className="text-[#D4F638]">SYNC: ACTIVE</span>
               </div>
 
@@ -459,9 +458,8 @@ export function InfoModal({ state, onClose, onOpenRegister }: InfoModalProps) {
               DingDongSpeak — Luyện giao tiếp &amp; phát âm tiếng Anh AI
             </h3>
             <p className="mt-2.5 text-[15px] leading-relaxed text-[#5E6675]">
-              Nền tảng chuyên sâu hỗ trợ học sinh THPT luyện phản xạ hội thoại,
-              chuẩn hóa âm vị thời gian thực và thực hành thuyết trình sản phẩm
-              công nghệ bằng tiếng Anh.
+              Nền tảng chuyên sâu hỗ trợ học sinh THCS, THPT và sinh viên luyện
+              phản xạ hội thoại, chuẩn hóa âm vị thời gian thực và thuyết trình dự án.
             </p>
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">

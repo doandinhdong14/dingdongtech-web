@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2, ExternalLink, Layers } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
 import { PageHero } from "@/components/PageHero";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -43,8 +43,8 @@ export default function ProductsPage() {
             }
             subtitle={
               lang === "VIE"
-                ? "Kết nối đồng bộ DingDong Speak, Bee IELTS, DingDong HSK, DingDong Note, DingDong Healthcare, DingDong Gift, DingDong LMS và Vibecode Studio trong một nền tảng thống nhất."
-                : "Uniting DingDong Speak, Bee IELTS, DingDong HSK, DingDong Note, DingDong Healthcare, DingDong Gift, DingDong LMS, and Vibecode Studio."
+                ? "Trọn bộ công cụ AI học tập, luyện ngoại ngữ và quản trị tiến độ cho học sinh THCS, THPT & sinh viên."
+                : "A unified AI suite for learning, languages, and project tracking across middle school, high school, and university."
             }
             image="/images/lms-modules.webp"
             imageAlt="Mô hình hệ sinh thái sản phẩm DingDongTech"
@@ -128,32 +128,17 @@ export default function ProductsPage() {
                       </span>
                     </div>
 
-                    <div className="p-6 sm:p-7">
-                      <h3 className="text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0B0F19]">
+                    <div className="p-6">
+                      <h3 className="text-[20px] sm:text-[22px] font-semibold tracking-[-0.02em] text-[#0B0F19]">
                         {product.name}
                       </h3>
-                      <p className="mt-1 text-[13.5px] font-medium text-[#FF6B00]">
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#5E6675]">
                         {product.tagline}
                       </p>
-                      <p className="mt-3 text-[14.5px] leading-relaxed text-[#5E6675]">
-                        {product.description}
-                      </p>
-
-                      <ul className="mt-5 space-y-2 border-t border-[#E6E8EE] pt-4">
-                        {product.highlights.map((h) => (
-                          <li
-                            key={h}
-                            className="flex items-start gap-2 text-[13.5px] text-[#0B0F19]/85"
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-[#9BC110] shrink-0 mt-0.5" />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
 
-                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 border-t border-[#E6E8EE]/70 flex flex-wrap items-center justify-between gap-3">
+                  <div className="px-6 pb-6 pt-3 border-t border-[#E6E8EE]/70 flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => openInfoModal({ type: "product", product })}
@@ -194,7 +179,7 @@ export default function ProductsPage() {
                   02 • Kiến trúc đồng bộ
                 </p>
                 <h2 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-[#0B0F19]">
-                  Cách hệ sinh thái vận hành cho một học sinh THPT
+                  Cách hệ sinh thái vận hành cho một học viên
                 </h2>
               </div>
 
@@ -249,12 +234,11 @@ export default function ProductsPage() {
                   className="h-9 sm:h-10 w-auto mb-5"
                 />
                 <h2 className="text-[26px] sm:text-[34px] font-semibold tracking-tight leading-tight">
-                  Kích hoạt trọn bộ hệ sinh thái sản phẩm cho học viên THPT
+                  Kích hoạt trọn bộ hệ sinh thái sản phẩm DingDongTech
                 </h2>
                 <p className="mt-3 text-[15px] text-white/75 leading-relaxed">
-                  Học viên đăng ký khóa Đào tạo AI &amp; Vibecoding được ưu tiên mở
-                  quyền trải nghiệm đồng bộ DingDong LMS, DingDong Speak, Bee IELTS,
-                  DingDong HSK và DingDong Note.
+                  Học viên khóa AI &amp; Vibecoding được mở quyền trải nghiệm đồng bộ
+                  toàn bộ các nền tảng học tập của DingDongTech.
                 </p>
               </div>
 

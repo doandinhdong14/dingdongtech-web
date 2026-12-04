@@ -35,8 +35,8 @@ export function DarkFooter({
               <BrandLogo variant="dark" layout="stacked" className="h-24 w-auto" />
             </Link>
             <p className="max-w-xs text-[14px] leading-relaxed text-white/65">
-              Hệ sinh thái giáo dục công nghệ và đào tạo trí tuệ nhân tạo ứng dụng
-              dành cho học sinh THPT Việt Nam.
+              Hệ sinh thái đào tạo AI &amp; Vibecoding thực chiến dành cho học sinh
+              THCS, THPT và sinh viên đại học.
             </p>
           </div>
 
@@ -111,13 +111,24 @@ export function DarkFooter({
             </ul>
           </div>
 
-          {/* Col 4: Tư vấn học viên */}
+          {/* Col 4: Cơ sở & Liên hệ */}
           <div className="lg:col-span-2">
             <h3 className="text-[12px] font-mono uppercase tracking-[0.14em] text-white/50 mb-4">
-              Tư vấn học viên
+              Cơ sở &amp; Liên hệ
             </h3>
-            <ul className="space-y-3 text-[14px] text-white/85">
-              <li>Hà Nội &amp; Online</li>
+            <ul className="space-y-3 text-[13.5px] leading-relaxed text-white/85">
+              <li>
+                <span className="block text-[11px] font-mono uppercase text-[#D4F638]">
+                  Cơ sở 1 • Cầu Giấy
+                </span>
+                Số 10, Ngõ 10 Nguyễn Văn Huyên, P. Nghĩa Đô, Q. Cầu Giấy, Hà Nội
+              </li>
+              <li>
+                <span className="block text-[11px] font-mono uppercase text-[#D4F638]">
+                  Cơ sở 2 • Thanh Xuân
+                </span>
+                Ngõ 68 Ngụy Như Kon Tum, P. Nhân Chính, Q. Thanh Xuân, Hà Nội
+              </li>
               <li>
                 <a
                   href="mailto:hello@dingdongtech.vn"
