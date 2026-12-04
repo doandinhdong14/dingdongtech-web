@@ -36,7 +36,8 @@ export interface EcosystemProduct {
   highlights: string[];
   status: string;
   externalUrl?: string;
-  image?: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface ShowcaseGalleryItem {
@@ -87,6 +88,8 @@ export interface NewsArticle {
   date: string;
   readTime: string;
   author: string;
+  image: string;
+  imageAlt: string;
   title: string;
   excerpt: string;
   paragraphs: string[];
@@ -280,6 +283,7 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     status: "Đang vận hành",
     externalUrl: "https://dingdongspeak.com",
     image: "/images/dingdongspeak-ai.webp",
+    imageAlt: "Đồ họa 3D sóng âm của nền tảng DingDong Speak",
   },
   {
     id: "bee-ielts",
@@ -295,6 +299,8 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Lộ trình ôn tập thích ứng theo mục tiêu 6.5 – 8.0+",
     ],
     status: "Đang vận hành",
+    image: "/images/product-bee-ielts.webp",
+    imageAlt: "Mô phỏng khối học liệu thông minh của Bee IELTS",
   },
   {
     id: "dingdong-hsk",
@@ -310,6 +316,8 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Ngân hàng đề mô phỏng chuẩn cấu trúc HSK mới nhất",
     ],
     status: "Đang vận hành",
+    image: "/images/product-dingdong-hsk.webp",
+    imageAlt: "Đồ họa khối ngôn ngữ AI của nền tảng DingDong HSK",
   },
   {
     id: "dingdong-note",
@@ -325,6 +333,8 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Đồng bộ tài liệu môn học trực tiếp với DingDong LMS",
     ],
     status: "Phiên bản Beta",
+    image: "/images/product-dingdong-note.webp",
+    imageAlt: "Đồ họa 3D các lớp ghi chú và sơ đồ tư duy DingDong Note",
   },
   {
     id: "dingdong-healthcare",
@@ -340,6 +350,8 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Gợi ý thực đơn & thói quen lành mạnh cho lứa tuổi THPT",
     ],
     status: "Đang triển khai",
+    image: "/images/product-dingdong-healthcare.webp",
+    imageAlt: "Thiết kế tối giản vòng sức khỏe AI DingDong Healthcare",
   },
   {
     id: "dingdong-gift",
@@ -355,6 +367,8 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Tích hợp trực tiếp với tài khoản DingDong LMS",
     ],
     status: "Đang vận hành",
+    image: "/images/product-dingdong-gift.webp",
+    imageAlt: "Khối quà tặng số công nghệ DingDong Gift",
   },
   {
     id: "dingdong-lms",
@@ -371,6 +385,7 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     ],
     status: "Đang vận hành",
     image: "/images/lms-modules.webp",
+    imageAlt: "Kiến trúc module học tập trên DingDong LMS Portal",
   },
   {
     id: "vibecode-studio",
@@ -386,6 +401,8 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Tích hợp trực tiếp vào giáo trình thực hành 12 buổi lab",
     ],
     status: "Đang vận hành",
+    image: "/images/hero-vibecode.webp",
+    imageAlt: "Trạm làm việc Vibecode Studio kết nối đa mô hình AI",
   },
 ];
 
@@ -756,6 +773,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: "18/03/2026",
     readTime: "5 phút đọc",
     author: "Ban Nghiên cứu Xu hướng AI Toàn cầu",
+    image: "/images/news-world-ai.webp",
+    imageAlt: "Minh họa mạng lưới trí tuệ nhân tạo toàn cầu",
     title:
       "Làn sóng Agentic Coding & Vibecoding đang tái định nghĩa giáo dục công nghệ trên toàn cầu",
     excerpt:
@@ -778,6 +797,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: "12/03/2026",
     readTime: "4 phút đọc",
     author: "DingDongTech Global Digest",
+    image: "/images/hero-vibecode.webp",
+    imageAlt: "Môi trường phát triển dự án AI hiện đại",
     title:
       "Các đại học hàng đầu thế giới đồng loạt đánh giá cao hồ sơ dự án AI thực tế của học sinh THPT",
     excerpt:
@@ -800,6 +821,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: "05/03/2026",
     readTime: "4 phút đọc",
     author: "DingDongTech EdTech Lab",
+    image: "/images/dingdongspeak-ai.webp",
+    imageAlt: "Công nghệ AI xử lý giọng nói thời gian thực",
     title:
       "AI đa phương thức thời gian thực mở ra kỷ nguyên luyện ngoại ngữ và gia sư 1-1 cá nhân hóa",
     excerpt:
@@ -824,6 +847,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: "14/03/2026",
     readTime: "5 phút đọc",
     author: "Ban Chuyên môn DingDongTech",
+    image: "/images/students-collab.webp",
+    imageAlt: "Học sinh THPT thực hành Vibecoding tại DingDongTech",
     title:
       "Vì sao học sinh THPT nên học Vibecoding thay vì chỉ học thuộc cú pháp code?",
     excerpt:
@@ -846,6 +871,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: "08/03/2026",
     readTime: "4 phút đọc",
     author: "DingDongTech Product Team",
+    image: "/images/lms-modules.webp",
+    imageAlt: "Hệ sinh thái sản phẩm công nghệ giáo dục DingDongTech",
     title:
       "DingDongTech mở rộng hệ sinh thái sản phẩm: Bee IELTS, DingDong HSK, DingDong Note & DingDong Healthcare",
     excerpt:
@@ -868,6 +895,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: "02/03/2026",
     readTime: "4 phút đọc",
     author: "Đội ngũ Mentor KHKT DingDongTech",
+    image: "/images/student-demoday.webp",
+    imageAlt: "Học sinh THPT thuyết trình sản phẩm AI tại Demo Day DingDongTech",
     title:
       "Demo Day Khóa Vibecoding THPT: Học sinh lớp 10–12 ra mắt các sản phẩm AI phục vụ học đường",
     excerpt:

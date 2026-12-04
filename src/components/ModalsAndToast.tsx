@@ -39,6 +39,7 @@ export function RegistrationModal({
   const [phone, setPhone] = useState("");
   const [grade, setGrade] = useState("Lớp 10");
   const [goal, setGoal] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -51,10 +52,35 @@ export function RegistrationModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     const submittedName = fullName.trim();
+    const submittedPhone = phone.trim();
+    const submittedGrade = grade;
+    const submittedGoal = goal.trim();
     const selectedProgram = sourceLabel || "Đào tạo AI & Vibecoding THPT";
+
+    setSubmitting(true);
+    try {
+      await fetch("/api/submissions/registration", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: submittedName,
+          phone: submittedPhone,
+          grade: submittedGrade,
+          goal: submittedGoal,
+          sourceLabel: selectedProgram,
+          pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+        }),
+      });
+    } catch {
+      // Keep UX smooth even if a transient network glitch happens
+    } finally {
+      setSubmitting(false);
+    }
+
     setFullName("");
     setPhone("");
     setGrade("Lớp 10");
@@ -232,6 +258,13 @@ export function InfoModal({ state, onClose, onOpenRegister }: InfoModalProps) {
         {/* 1. Article Reader */}
         {state.type === "article" && (
           <div>
+            <div className="aspect-[16/9] rounded-xl overflow-hidden bg-[#070B14] mb-5 border border-[#E6E8EE]">
+              <img
+                src={state.article.image}
+                alt={state.article.imageAlt}
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="flex flex-wrap items-center gap-3 pr-10">
               <span className="px-3 py-1 rounded-full bg-[#F5F6F8] border border-[#E6E8EE] text-[11.5px] font-mono uppercase tracking-wider text-[#0B0F19]">
                 {state.article.category}
@@ -277,6 +310,13 @@ export function InfoModal({ state, onClose, onOpenRegister }: InfoModalProps) {
         {/* 2. Product Detail Modal */}
         {state.type === "product" && (
           <div>
+            <div className="aspect-[16/9] rounded-xl overflow-hidden bg-[#F5F6F8] mb-5 border border-[#E6E8EE]">
+              <img
+                src={state.product.image}
+                alt={state.product.imageAlt}
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="flex flex-wrap items-center gap-2 pr-10">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4F638] text-[#0B0F19] text-[11.5px] font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />

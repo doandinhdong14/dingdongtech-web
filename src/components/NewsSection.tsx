@@ -73,7 +73,7 @@ export function NewsSection({ lang, onSelectArticle }: NewsSectionProps) {
           </div>
         </div>
 
-        {/* 3-Column Grid */}
+        {/* 3-Column Grid synchronized with /tin-tuc */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {filtered.map((article, idx) => (
             <button
@@ -86,40 +86,44 @@ export function NewsSection({ lang, onSelectArticle }: NewsSectionProps) {
                   : idx === 1
                   ? "reveal-delay-2"
                   : "reveal-delay-3"
-              } group text-left bg-[#F5F6F8] hover:bg-[#ECEFF4] border border-[#E6E8EE] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-colors cursor-pointer`}
+              } group text-left bg-[#F5F6F8] hover:bg-[#ECEFF4] border border-[#E6E8EE] rounded-2xl overflow-hidden flex flex-col justify-between transition-colors cursor-pointer`}
             >
               <div>
-                {/* Top Row: Uppercase Label + Star or Date */}
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="text-[11.5px] font-mono uppercase tracking-[0.12em] text-[#5E6675]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#070B14] border-b border-[#E6E8EE]">
+                  <img
+                    src={article.image}
+                    alt={article.imageAlt}
+                    className="w-full h-full object-cover card-image-zoom"
+                  />
+                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#E6E8EE] text-[11px] font-mono uppercase tracking-[0.1em] text-[#0B0F19]">
                     {article.category}
                   </span>
-                  {article.featured ? (
+                  {article.featured && (
                     <span
-                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B0F19]"
+                      className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#070B14]/85 inline-flex items-center justify-center"
                       title="Bài viết nổi bật"
                     >
-                      <Star className="w-3.5 h-3.5 fill-[#FF6B00] text-[#FF6B00]" />
-                      <span className="font-mono text-[11.5px] text-[#5E6675]">
-                        {article.date}
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[11.5px] text-[#5E6675]">
-                      {article.date}
+                      <Star className="w-3.5 h-3.5 fill-[#D4F638] text-[#D4F638]" />
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.02em] leading-snug text-[#0B0F19]">
-                  {article.title}
-                </h3>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-[#5E6675]">
-                  {article.excerpt}
-                </p>
+                <div className="p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-3 text-[11.5px] font-mono text-[#5E6675] mb-3">
+                    <span>{article.date}</span>
+                    <span>{article.readTime}</span>
+                  </div>
+
+                  <h3 className="text-[19px] sm:text-[21px] font-semibold tracking-[-0.02em] leading-snug text-[#0B0F19]">
+                    {article.title}
+                  </h3>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-[#5E6675]">
+                    {article.excerpt}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-7 pt-4 border-t border-[#E6E8EE] flex items-center justify-between text-[13.5px] font-semibold text-[#0B0F19]">
+              <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[#E6E8EE] flex items-center justify-between text-[13.5px] font-semibold text-[#0B0F19]">
                 <span>{lang === "VIE" ? "Đọc chi tiết" : "Read article"}</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>

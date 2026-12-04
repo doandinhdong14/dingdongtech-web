@@ -6,15 +6,11 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
-  Clock,
-  GraduationCap,
   Layers,
-  MapPin,
   Mic,
-  Sparkles,
-  Users,
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
+import { PageHero } from "@/components/PageHero";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
   COURSE_FORMATS,
@@ -22,6 +18,33 @@ import {
   FAQS,
   WEEKLY_SYLLABUS,
 } from "@/data/content";
+
+const STUDENT_PROJECT_MILESTONES = [
+  {
+    code: "Dự án 01 • Tuần 03",
+    title: "Web Portfolio Cá Nhân & Case Study",
+    description:
+      "Trang hồ sơ năng lực chuẩn editorial công nghệ xuất bản trên tên miền riêng, sẵn sàng cho xét tuyển đại học và câu lạc bộ STEM.",
+    image: "/images/hero-studio.webp",
+    imageAlt: "Hồ sơ dự án công nghệ xây dựng tại Studio Lab DingDongTech",
+  },
+  {
+    code: "Dự án 02 • Tuần 05",
+    title: "Ứng dụng Học tập tích hợp Gemini & Supabase",
+    description:
+      "Web App AI có khả năng lưu lịch sử ôn tập, chấm chữa bài tập thông minh và kiểm soát prompt chống ảo giác.",
+    image: "/images/hero-vibecode.webp",
+    imageAlt: "Trạm làm việc Vibecoding xây dựng ứng dụng Gemini & Supabase",
+  },
+  {
+    code: "Dự án 03 • Tuần 08",
+    title: "Sản phẩm Mũi nhọn KHKT & Thuyết trình Demo Day",
+    description:
+      "Dự án tự chọn giải quyết bài toán thực tế trường học hoặc thi KHKT, được bảo vệ trực tiếp trước hội đồng cố vấn và phụ huynh.",
+    image: "/images/student-demoday.webp",
+    imageAlt: "Học sinh THPT thuyết trình sản phẩm AI tại Demo Day",
+  },
+];
 
 export default function CoursesPage() {
   const [selectedTrackId, setSelectedTrackId] = useState(
@@ -37,129 +60,48 @@ export default function CoursesPage() {
   return (
     <SiteShell>
       {({ lang, openRegister, openInfoModal }) => (
-        <div className="pt-28 sm:pt-32 pb-20 bg-white">
-          <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
-            {/* Hero Intro */}
-            <div className="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F6F8] border border-[#E6E8EE] text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-4">
-                  <GraduationCap className="w-3.5 h-3.5 text-[#FF6B00]" />
-                  <span>
-                    {lang === "VIE"
-                      ? "Chương trình Đào tạo Flagship • Lớp 10–12"
-                      : "Flagship Training • Grades 10–12"}
-                  </span>
-                </div>
+        <div className="bg-white">
+          <PageHero
+            badge={
+              lang === "VIE"
+                ? "Chương trình Đào tạo Flagship • Lớp 10–12"
+                : "Flagship Training • Grades 10–12"
+            }
+            title={
+              lang === "VIE"
+                ? "Đào tạo AI & Vibecoding THPT trong 08 tuần"
+                : "High School AI & Vibecoding in 08 Weeks"
+            }
+            subtitle={
+              lang === "VIE"
+                ? "Từ con số 0 về lập trình, học sinh lớp 10–12 làm chủ tư duy thiết kế hệ thống, điều phối mô hình AI chuyên sâu và tự tay xuất bản tối thiểu 03+ sản phẩm web & AI chạy thật."
+                : "From zero coding experience, grades 10–12 master systems architecture, AI orchestration, and deploy 03+ live production web apps."
+            }
+            image="/images/students-collab.webp"
+            imageAlt="Học sinh THPT thực hành Vibecoding tại DingDongTech"
+            primaryCtaLabel={
+              lang === "VIE"
+                ? "ĐĂNG KÝ TƯ VẤN & TEST ĐẦU VÀO"
+                : "BOOK FREE ASSESSMENT"
+            }
+            onPrimaryCta={() =>
+              openRegister("Trang Khóa học — Đăng ký đánh giá năng lực")
+            }
+            secondaryCtaLabel={
+              lang === "VIE" ? "Xem giáo trình 08 tuần" : "View 8-week syllabus"
+            }
+            secondaryCtaHref="#syllabus-8-weeks"
+            stats={[
+              { label: "Thời lượng chuẩn", value: "08 tuần" },
+              { label: "Sản phẩm đầu ra", value: "03+ dự án" },
+              { label: "Sĩ số tối đa", value: "08 – 10 bạn" },
+              { label: "Hình thức học", value: "HN & Online" },
+            ]}
+          />
 
-                <h1 className="text-[36px] sm:text-[50px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0B0F19]">
-                  {lang === "VIE"
-                    ? "Đào tạo AI & Vibecoding THPT trong 08 tuần"
-                    : "High School AI & Vibecoding in 08 Weeks"}
-                </h1>
-
-                <p className="mt-5 text-[16px] sm:text-[17px] leading-relaxed text-[#5E6675]">
-                  Từ con số 0 về lập trình, học sinh lớp 10–12 làm chủ tư duy thiết kế
-                  hệ thống, điều phối mô hình AI chuyên sâu và tự tay xuất bản tối
-                  thiểu <strong>03+ sản phẩm web &amp; AI chạy thật</strong> phục vụ
-                  học tập, cuộc thi KHKT và hồ sơ xét tuyển đại học.
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openRegister("Trang Khóa học — Đăng ký đánh giá năng lực")
-                    }
-                    className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#D4F638] hover:bg-[#C5EB20] text-[#0B0F19] text-[14px] font-bold tracking-wide transition-colors cursor-pointer"
-                  >
-                    <span>ĐĂNG KÝ TƯ VẤN &amp; TEST ĐẦU VÀO</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-
-                  <a
-                    href="#syllabus-8-weeks"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#F5F6F8] hover:bg-[#ECEFF4] border border-[#E6E8EE] text-[#0B0F19] text-[14px] font-semibold transition-colors"
-                  >
-                    <span>Xem giáo trình 08 tuần</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E6E8EE] bg-[#070B14]">
-                  <img
-                    src="/images/students-collab.webp"
-                    alt="Học sinh THPT thực hành Vibecoding theo nhóm tại DingDongTech"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-white/15 text-white flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#D4F638]">
-                        Không cần biết code trước
-                      </p>
-                      <p className="text-[14px] font-semibold">
-                        12 buổi thực hành dự án + Demo Day
-                      </p>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#D4F638] text-[#0B0F19] text-[12px] font-bold shrink-0">
-                      08 tuần
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Stats Strip */}
-            <div className="reveal-up mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#F5F6F8] border border-[#E6E8EE] rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-[13px] text-[#5E6675]">
-                  <Clock className="w-4 h-4 text-[#FF6B00]" />
-                  <span>Thời lượng chuẩn</span>
-                </div>
-                <p className="mt-2 text-[30px] font-bold text-[#9BC110]">08 tuần</p>
-                <p className="mt-1 text-[12.5px] text-[#5E6675]">
-                  16 buổi (12 buổi thực hành lab)
-                </p>
-              </div>
-
-              <div className="bg-[#F5F6F8] border border-[#E6E8EE] rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-[13px] text-[#5E6675]">
-                  <Sparkles className="w-4 h-4 text-[#FF6B00]" />
-                  <span>Sản phẩm đầu ra</span>
-                </div>
-                <p className="mt-2 text-[30px] font-bold text-[#9BC110]">03+ dự án</p>
-                <p className="mt-1 text-[12.5px] text-[#5E6675]">
-                  Có Live URL &amp; GitHub cá nhân
-                </p>
-              </div>
-
-              <div className="bg-[#F5F6F8] border border-[#E6E8EE] rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-[13px] text-[#5E6675]">
-                  <Users className="w-4 h-4 text-[#FF6B00]" />
-                  <span>Sĩ số lớp</span>
-                </div>
-                <p className="mt-2 text-[30px] font-bold text-[#9BC110]">08 – 10 bạn</p>
-                <p className="mt-1 text-[12.5px] text-[#5E6675]">
-                  Mentor kèm sát từng sản phẩm
-                </p>
-              </div>
-
-              <div className="bg-[#F5F6F8] border border-[#E6E8EE] rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-[13px] text-[#5E6675]">
-                  <MapPin className="w-4 h-4 text-[#FF6B00]" />
-                  <span>Hình thức học</span>
-                </div>
-                <p className="mt-2 text-[26px] sm:text-[28px] font-bold text-[#9BC110]">
-                  Hà Nội &amp; Online
-                </p>
-                <p className="mt-1 text-[12.5px] text-[#5E6675]">
-                  Đồng bộ 100% qua DingDong LMS
-                </p>
-              </div>
-            </div>
-
-            {/* Section: 3 Training Tracks Detailed */}
-            <section className="mt-20">
+          <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-20">
+            {/* Section 1: 3 Training Tracks Detailed */}
+            <section>
               <div className="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div className="max-w-2xl">
                   <p className="text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-2">
@@ -296,14 +238,60 @@ export default function CoursesPage() {
               </div>
             </section>
 
-            {/* Section: Detailed 8-Week Interactive Syllabus */}
+            {/* Section 2: 3 Student Project Milestones with Synchronized Images */}
+            <section className="mt-20">
+              <div className="reveal-up max-w-2xl mb-10">
+                <p className="text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-2">
+                  02 • Sản phẩm học viên hoàn thành
+                </p>
+                <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-tight text-[#0B0F19]">
+                  03+ Dự án Thực chiến Triển khai Công khai
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {STUDENT_PROJECT_MILESTONES.map((proj, idx) => (
+                  <article
+                    key={proj.code}
+                    className={`reveal-up ${
+                      idx === 0
+                        ? "reveal-delay-1"
+                        : idx === 1
+                        ? "reveal-delay-2"
+                        : "reveal-delay-3"
+                    } group bg-[#F5F6F8] border border-[#E6E8EE] rounded-2xl overflow-hidden flex flex-col`}
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#070B14]">
+                      <img
+                        src={proj.image}
+                        alt={proj.imageAlt}
+                        className="w-full h-full object-cover card-image-zoom"
+                      />
+                      <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-[#E6E8EE] text-[11.5px] font-mono font-semibold text-[#0B0F19]">
+                        {proj.code}
+                      </span>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-[19px] font-semibold text-[#0B0F19]">
+                        {proj.title}
+                      </h3>
+                      <p className="mt-2.5 text-[14px] leading-relaxed text-[#5E6675]">
+                        {proj.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* Section 3: Detailed 8-Week Interactive Syllabus */}
             <section id="syllabus-8-weeks" className="mt-20 pt-4">
               <div className="reveal-up max-w-2xl mb-10">
                 <p className="text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-2">
-                  02 • Giáo trình chi tiết từng tuần
+                  03 • Giáo trình chi tiết từng tuần
                 </p>
                 <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-tight text-[#0B0F19]">
-                  Chi tiết lộ trình 08 Tuần Vibecode Zero-to-One
+                  Lộ trình 08 Tuần Vibecode Zero-to-One
                 </h2>
                 <p className="mt-3 text-[15px] text-[#5E6675] leading-relaxed">
                   Bấm chọn từng tuần để xem nội dung bài học, số buổi thực hành và sản
@@ -401,11 +389,11 @@ export default function CoursesPage() {
               </div>
             </section>
 
-            {/* Section: Class Formats & Ecosystem Perks */}
+            {/* Section 4: Class Formats & Ecosystem Perks */}
             <section className="mt-20">
               <div className="reveal-up max-w-2xl mb-10">
                 <p className="text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-2">
-                  03 • Hình thức học &amp; Đặc quyền hệ sinh thái
+                  04 • Hình thức học &amp; Đặc quyền hệ sinh thái
                 </p>
                 <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-tight text-[#0B0F19]">
                   Linh hoạt Hà Nội &amp; Online, đồng bộ hệ sinh thái
@@ -502,12 +490,12 @@ export default function CoursesPage() {
               </div>
             </section>
 
-            {/* Quick Course FAQ Summary */}
+            {/* Section 5: Quick Course FAQ Summary */}
             <section className="mt-20">
               <div className="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                   <p className="text-[12px] font-mono uppercase tracking-[0.14em] text-[#5E6675] mb-2">
-                    04 • Giải đáp nhanh
+                    05 • Giải đáp nhanh
                   </p>
                   <h2 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-[#0B0F19]">
                     Câu hỏi thường gặp về khóa học

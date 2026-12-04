@@ -85,6 +85,16 @@ export function VibecodeLab({ lang, onShowToast }: VibecodeLabProps) {
     } else {
       setActivePreset(buildCustomBlueprint(trimmed));
     }
+    fetch("/api/submissions/vibecode-idea", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        idea: trimmed,
+        lang,
+        pagePath: typeof window !== "undefined" ? window.location.pathname : "/",
+      }),
+    }).catch(() => {});
     onShowToast(`Đã khởi tạo đặc tả kiến trúc cho "${trimmed}".`);
   };
 
